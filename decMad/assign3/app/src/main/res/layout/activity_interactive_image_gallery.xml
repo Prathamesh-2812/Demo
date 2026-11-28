@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F6F9"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/card_background"
+        android:padding="20dp"
+        android:gravity="center_horizontal">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="19. Interactive Image Gallery"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#1976D2"
+            android:gravity="center"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Instructions: 1. Options Menu (top right) to change image. 2. Long-press image for Context Menu. 3. Tap button for Popup Menu."
+            android:textSize="13sp"
+            android:textColor="#757575"
+            android:gravity="center"
+            android:layout_marginBottom="20dp" />
+
+        <ImageView
+            android:id="@+id/ivInteractiveGallery"
+            android:layout_width="220dp"
+            android:layout_height="220dp"
+            android:src="@drawable/ic_tech"
+            android:contentDescription="Gallery Image"
+            android:background="#E0F7FA"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:id="@+id/tvInteractiveStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Image: Tech Circuit | Rotation: 0° | Scale: 1.0x"
+            android:textSize="14sp"
+            android:textColor="#555555"
+            android:gravity="center"
+            android:layout_marginBottom="16dp" />
+
+        <Button
+            android:id="@+id/btnInteractivePopup"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Transform Controls (Popup Menu) \u25BC"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:backgroundTint="#00838F" />
+
+    </LinearLayout>
+</ScrollView>

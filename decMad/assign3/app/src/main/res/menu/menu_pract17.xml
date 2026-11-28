@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/cat_profile_color"
+        android:title="Profile Text Color"
+        app:showAsAction="never">
+        <menu>
+            <item
+                android:id="@+id/prof_color_dark"
+                android:title="Dark Charcoal" />
+            <item
+                android:id="@+id/prof_color_indigo"
+                android:title="Indigo" />
+            <item
+                android:id="@+id/prof_color_crimson"
+                android:title="Crimson" />
+            <item
+                android:id="@+id/prof_color_green"
+                android:title="Forest Green" />
+        </menu>
+    </item>
+    <item
+        android:id="@+id/cat_profile_size"
+        android:title="Font Size"
+        app:showAsAction="never">
+        <menu>
+            <item
+                android:id="@+id/prof_size_small"
+                android:title="Small" />
+            <item
+                android:id="@+id/prof_size_normal"
+                android:title="Normal" />
+            <item
+                android:id="@+id/prof_size_large"
+                android:title="Large" />
+        </menu>
+    </item>
+    <item
+        android:id="@+id/cat_profile_align"
+        android:title="Alignment"
+        app:showAsAction="never">
+        <menu>
+            <item
+                android:id="@+id/prof_align_left"
+                android:title="Left" />
+            <item
+                android:id="@+id/prof_align_center"
+                android:title="Center" />
+            <item
+                android:id="@+id/prof_align_right"
+                android:title="Right" />
+        </menu>
+    </item>
+</menu>

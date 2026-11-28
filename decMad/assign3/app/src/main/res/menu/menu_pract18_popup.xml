@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/diet_veg"
+        android:title="Vegetarian" />
+    <item
+        android:id="@+id/diet_nonveg"
+        android:title="Non-Vegetarian" />
+    <item
+        android:id="@+id/diet_drinks"
+        android:title="Drinks &amp; Beverages" />
+</menu>

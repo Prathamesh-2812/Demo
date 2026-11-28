@@ -1,0 +1,163 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F6F9"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Library Membership"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#1976D2"
+            android:gravity="center"
+            android:layout_marginBottom="20dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_background"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Student Name:"
+                android:textColor="#333333"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp" />
+
+            <EditText
+                android:id="@+id/etLibMemberName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Enter Student Name"
+                android:inputType="textPersonName"
+                android:padding="10dp"
+                android:background="@drawable/card_background"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Student / Member ID:"
+                android:textColor="#333333"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp" />
+
+            <EditText
+                android:id="@+id/etLibStudentId"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="e.g. LIB-2024-05"
+                android:inputType="text"
+                android:padding="10dp"
+                android:background="@drawable/card_background"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Membership Type:"
+                android:textColor="#333333"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp" />
+
+            <RadioGroup
+                android:id="@+id/rgLibPlan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp">
+
+                <RadioButton
+                    android:id="@+id/rbLibAnnual"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Annual Plan (1 Year - â‚¹1000)" />
+
+                <RadioButton
+                    android:id="@+id/rbLibSemiAnnual"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Semi-Annual (6 Months - â‚¹600)" />
+
+                <RadioButton
+                    android:id="@+id/rbLibMonthly"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Monthly Plan (1 Month - â‚¹150)" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Preferred Book Categories:"
+                android:textColor="#333333"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp" />
+
+            <CheckBox
+                android:id="@+id/cbBookFiction"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Fiction &amp; Literature" />
+
+            <CheckBox
+                android:id="@+id/cbBookScience"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Science &amp; Nature" />
+
+            <CheckBox
+                android:id="@+id/cbBookTech"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Technology &amp; Engineering" />
+
+            <CheckBox
+                android:id="@+id/cbBookHistory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="History &amp; Biography"
+                android:layout_marginBottom="14dp" />
+
+            <Button
+                android:id="@+id/btnLibSubmit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Submit Application"
+                android:layout_marginBottom="14dp" />
+
+            <TextView
+                android:id="@+id/tvLibResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="15sp"
+                android:textColor="#212121"
+                android:background="#EDE7F6"
+                android:padding="12dp"
+                android:lineSpacingExtra="4dp"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Back to Menu"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp" />
+
+    </LinearLayout>
+</ScrollView>
+

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/gallery_change_img"
+        android:title="Choose Image"
+        app:showAsAction="ifRoom">
+        <menu>
+            <item
+                android:id="@+id/gal_img_1"
+                android:title="Mountain (Image 1)" />
+            <item
+                android:id="@+id/gal_img_2"
+                android:title="City (Image 2)" />
+            <item
+                android:id="@+id/gal_img_3"
+                android:title="Nature (Image 3)" />
+            <item
+                android:id="@+id/gal_img_4"
+                android:title="Tech (Image 4)" />
+        </menu>
+    </item>
+</menu>

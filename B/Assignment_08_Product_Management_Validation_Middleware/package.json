@@ -1,0 +1,12 @@
+{
+  "name": "assignment_08_product_management_validation_middleware",
+  "version": "1.0.0",
+  "description": "Assignment 8 \u2013 Product Management System Using HTML",
+  "main": "student.js",
+  "scripts": {
+    "start": "node student.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/pop_rotate"
+        android:title="Rotate 90°" />
+    <item
+        android:id="@+id/pop_enlarge"
+        android:title="Enlarge (+25%)" />
+    <item
+        android:id="@+id/pop_shrink"
+        android:title="Shrink (-25%)" />
+    <item
+        android:id="@+id/pop_reset"
+        android:title="Reset Image" />
+</menu>

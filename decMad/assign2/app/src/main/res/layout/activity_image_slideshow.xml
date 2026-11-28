@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F6F9"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:background="@drawable/card_background"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="14. Multiple Image Slideshow"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#1976D2"
+            android:gravity="center"
+            android:layout_marginBottom="16dp" />
+
+        <ImageView
+            android:id="@+id/ivSlideshow"
+            android:layout_width="240dp"
+            android:layout_height="180dp"
+            android:src="@drawable/ic_mountain"
+            android:contentDescription="Slideshow Image"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:id="@+id/tvSlideCaption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Rocky Mountains at Twilight"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#212121" />
+
+        <TextView
+            android:id="@+id/tvSlidePosition"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Slide: 1 of 5"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#1976D2"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="24dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnSlidePrev"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="◀ Previous Slide"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/btnSlideNext"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Next Slide ▶" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

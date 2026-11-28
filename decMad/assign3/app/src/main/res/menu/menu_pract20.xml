@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/hier_color"
+        android:title="Color"
+        app:showAsAction="never">
+        <menu>
+            <item
+                android:id="@+id/fmt_red"
+                android:title="Red" />
+            <item
+                android:id="@+id/fmt_green"
+                android:title="Green" />
+            <item
+                android:id="@+id/fmt_blue"
+                android:title="Blue" />
+            <item
+                android:id="@+id/fmt_purple"
+                android:title="Purple" />
+            <item
+                android:id="@+id/fmt_orange"
+                android:title="Orange" />
+            <item
+                android:id="@+id/fmt_black"
+                android:title="Black" />
+        </menu>
+    </item>
+    <item
+        android:id="@+id/hier_align"
+        android:title="Alignment"
+        app:showAsAction="never">
+        <menu>
+            <item
+                android:id="@+id/fmt_align_left"
+                android:title="Left Align" />
+            <item
+                android:id="@+id/fmt_align_center"
+                android:title="Center Align" />
+            <item
+                android:id="@+id/fmt_align_right"
+                android:title="Right Align" />
+        </menu>
+    </item>
+    <item
+        android:id="@+id/hier_size"
+        android:title="Font Size"
+        app:showAsAction="never">
+        <menu>
+            <item
+                android:id="@+id/fmt_size_14"
+                android:title="14sp" />
+            <item
+                android:id="@+id/fmt_size_18"
+                android:title="18sp" />
+            <item
+                android:id="@+id/fmt_size_24"
+                android:title="24sp" />
+            <item
+                android:id="@+id/fmt_size_32"
+                android:title="32sp" />
+            <item
+                android:id="@+id/fmt_size_40"
+                android:title="40sp" />
+        </menu>
+    </item>
+    <item
+        android:id="@+id/hier_style"
+        android:title="Font Style"
+        app:showAsAction="never">
+        <menu>
+            <item
+                android:id="@+id/fmt_style_bold"
+                android:title="Bold" />
+            <item
+                android:id="@+id/fmt_style_italic"
+                android:title="Italic" />
+            <item
+                android:id="@+id/fmt_style_bold_italic"
+                android:title="Bold Italic" />
+            <item
+                android:id="@+id/fmt_style_normal"
+                android:title="Normal" />
+        </menu>
+    </item>
+</menu>

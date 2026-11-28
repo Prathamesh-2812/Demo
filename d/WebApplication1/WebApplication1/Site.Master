@@ -1,0 +1,138 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="WebApplication1.SiteMaster" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Question 3 - Master Page &amp; Content Pages Demo</title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <style type="text/css">
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333333;
+        }
+        /* HEADER */
+        .site-header {
+            background: linear-gradient(135deg, #1a365d, #2b6cb0);
+            color: #ffffff;
+            padding: 22px 35px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+        .header-title {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+            letter-spacing: 0.5px;
+        }
+        .master-control-box {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-left: 5px solid #f6ad55;
+            padding: 8px 16px;
+            border-radius: 4px;
+            display: inline-block;
+            font-size: 14px;
+        }
+        .master-badge {
+            background-color: #f6ad55;
+            color: #7b341e;
+            padding: 2px 7px;
+            border-radius: 3px;
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin-right: 8px;
+        }
+        .master-label {
+            font-weight: bold;
+            color: #ffffff;
+        }
+        /* NAVIGATION MENU */
+        .site-nav {
+            background-color: #2d3748;
+            padding: 0 35px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .site-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .site-nav li a {
+            display: block;
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 13px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+            border-bottom: 3px solid transparent;
+        }
+        .site-nav li a:hover {
+            background-color: #1a202c;
+            color: #63b3ed;
+            border-bottom: 3px solid #63b3ed;
+        }
+        /* MAIN CONTENT AREA */
+        .content-wrapper {
+            max-width: 860px;
+            margin: 30px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            min-height: 420px;
+        }
+        /* FOOTER */
+        .site-footer {
+            background-color: #1a202c;
+            color: #a0aec0;
+            text-align: center;
+            padding: 18px 20px;
+            font-size: 13px;
+            border-top: 3px solid #3182ce;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- 1. HEADER (Containing Header Title & Master Page Label Control) -->
+        <header class="site-header">
+            <h1 class="header-title">ASP.NET Master Page Demo Portal</h1>
+            <div class="master-control-box">
+                <span class="master-badge">Master Page Control</span>
+                <span>Header Status Message: </span>
+                <!-- Control defined in Master Page to be accessed by Content Pages -->
+                <asp:Label ID="lblMasterHeaderInfo" runat="server" CssClass="master-label" Text="Initial Master Header Status: All Systems Active"></asp:Label>
+            </div>
+        </header>
+
+        <!-- 2. NAVIGATION MENU -->
+        <nav class="site-nav">
+            <ul>
+                <li><a href="ContentPage1.aspx">Content Page 1</a></li>
+                <li><a href="ContentPage2.aspx">Content Page 2</a></li>
+            </ul>
+        </nav>
+
+        <!-- 3. CONTENT PLACEHOLDER FOR CONTENT PAGES -->
+        <div class="content-wrapper">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+        <!-- 4. FOOTER -->
+        <footer class="site-footer">
+            <p style="margin: 0;">&copy; <%: DateTime.Now.Year %> ASP.NET Web Forms. Master Page, Navigation &amp; Content Pages Demo.</p>
+        </footer>
+    </form>
+</body>
+</html>

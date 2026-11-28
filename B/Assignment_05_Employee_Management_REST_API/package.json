@@ -1,0 +1,12 @@
+{
+  "name": "assignment_05_employee_management_rest_api",
+  "version": "1.0.0",
+  "description": "Assignment 5 \u2013 Employee Management REST API",
+  "main": "faculty.js",
+  "scripts": {
+    "start": "node faculty.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

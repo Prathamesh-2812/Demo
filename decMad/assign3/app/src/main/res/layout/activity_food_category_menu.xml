@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F6F9"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/card_background"
+        android:padding="20dp"
+        android:gravity="center_horizontal">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="18. Food Category Menu App"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#1976D2"
+            android:gravity="center"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Instructions: Choose meal type from Options Menu (top right). Choose diet preference from Popup Menu button below."
+            android:textSize="13sp"
+            android:textColor="#757575"
+            android:gravity="center"
+            android:layout_marginBottom="20dp" />
+
+        <ImageView
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:src="@drawable/ic_food"
+            android:contentDescription="Food Icon"
+            android:layout_marginBottom="16dp" />
+
+        <Button
+            android:id="@+id/btnFoodDietPopup"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Select Diet Preference (Popup Menu) \u25BC"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:backgroundTint="#F57C00"
+            android:layout_marginBottom="20dp" />
+
+        <TextView
+            android:id="@+id/tvFoodHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Current: Breakfast | Vegetarian"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#212121"
+            android:gravity="center"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvFoodItemsList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="• Idli Sambhar &amp; Coconut Chutney\n• Masala Dosa\n• Poha with roasted peanuts\n• Fresh Upma &amp; Filter Coffee"
+            android:textSize="15sp"
+            android:textColor="#424242"
+            android:lineSpacingExtra="6dp"
+            android:background="#FFF3E0"
+            android:padding="16dp" />
+
+    </LinearLayout>
+</ScrollView>

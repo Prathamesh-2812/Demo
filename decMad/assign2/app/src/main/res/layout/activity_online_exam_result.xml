@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F6F9"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/card_background"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="19. Online Examination Result"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#1976D2"
+            android:gravity="center"
+            android:layout_marginBottom="20dp" />
+
+        <!-- Question 1 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Q1. What is the root element in Android layout XML files?"
+            android:textStyle="bold"
+            android:textColor="#212121"
+            android:textSize="15sp"
+            android:layout_marginBottom="6dp" />
+
+        <RadioGroup
+            android:id="@+id/rgExamQ1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <RadioButton
+                android:id="@+id/rbQ1A"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="A Layout Viewgroup (e.g. LinearLayout)" />
+
+            <RadioButton
+                android:id="@+id/rbQ1B"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="A Manifest Tag" />
+
+            <RadioButton
+                android:id="@+id/rbQ1C"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="A Java Class" />
+        </RadioGroup>
+
+        <!-- Question 2 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Q2. Which class is used to navigate between two activities?"
+            android:textStyle="bold"
+            android:textColor="#212121"
+            android:textSize="15sp"
+            android:layout_marginBottom="6dp" />
+
+        <RadioGroup
+            android:id="@+id/rgExamQ2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <RadioButton
+                android:id="@+id/rbQ2A"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Service" />
+
+            <RadioButton
+                android:id="@+id/rbQ2B"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Intent" />
+
+            <RadioButton
+                android:id="@+id/rbQ2C"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="BroadcastReceiver" />
+        </RadioGroup>
+
+        <!-- Question 3 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Q3. Which component shows an action button along with message bar?"
+            android:textStyle="bold"
+            android:textColor="#212121"
+            android:textSize="15sp"
+            android:layout_marginBottom="6dp" />
+
+        <RadioGroup
+            android:id="@+id/rgExamQ3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp">
+
+            <RadioButton
+                android:id="@+id/rbQ3A"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Snackbar" />
+
+            <RadioButton
+                android:id="@+id/rbQ3B"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Toast" />
+
+            <RadioButton
+                android:id="@+id/rbQ3C"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TextView" />
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/btnSubmitExam"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Submit Exam"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnResetExam"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Reset Answers"
+            android:backgroundTint="#757575" />
+
+    </LinearLayout>
+</ScrollView>

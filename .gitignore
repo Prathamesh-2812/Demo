@@ -1,0 +1,31 @@
+# Node
+**/node_modules/
+*.log
+npm-debug.log*
+yarn-debug.log*
+.env
+.env.*
+!.env.example
+
+# .NET / Visual Studio
+**/bin/
+**/obj/
+**/.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Android / Gradle / IntelliJ
+**/.gradle/
+**/build/
+**/.idea/
+local.properties
+*.iml
+.cxx/
+captures/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store

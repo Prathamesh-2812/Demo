@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; padding: 25px; }
+        .card { border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 id="sysTitle">Management System</h2>
+            <span class="badge bg-success">Port 3000 Active</span>
+        </div>
+
+        <div class="alert alert-info py-2" id="infoEndpoint">
+            Loading endpoint...
+        </div>
+
+        <!-- Add / Edit Form -->
+        <div class="card p-4 mb-4">
+            <h5 id="formTitle">➕ Add / Update Record</h5>
+            <div id="statusAlert" class="alert d-none"></div>
+            <form id="recordForm" class="row g-3">
+                <div id="formFieldsContainer" class="row g-3"></div>
+                <div class="col-12 mt-3">
+                    <button type="submit" class="btn btn-primary" id="saveBtn">Submit Record</button>
+                    <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Data Table -->
+        <div class="card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5>📋 Current Records</h5>
+                <button class="btn btn-outline-primary btn-sm" onclick="loadData()">🔄 Refresh</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr id="tableHead"></tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let endpoint = '';
+        let schemaFields = [];
+        let isEditing = false;
+
+        async function initPage() {
+            try {
+                const res = await fetch('/api/schema');
+                const schema = await res.json();
+                endpoint = schema.endpoint;
+                schemaFields = schema.fields;
+                document.getElementById('sysTitle').innerText = '🏢 ' + schema.entity + ' Management System';
+                document.getElementById('infoEndpoint').innerHTML = '<strong>API Endpoint:</strong> <code>' + endpoint + '</code> | <strong>Methods:</strong> GET, POST, PUT, PATCH, DELETE';
+                
+                // Build dynamic form fields
+                const container = document.getElementById('formFieldsContainer');
+                container.innerHTML = '';
+                schemaFields.forEach(f => {
+                    const col = document.createElement('div');
+                    col.className = 'col-md-3';
+                    const isNum = (f === 'id' || f.toLowerCase().includes('salary') || f.toLowerCase().includes('price') || f.toLowerCase().includes('fees') || f.toLowerCase().includes('faculty') || f.toLowerCase().includes('marks'));
+                    col.innerHTML = '<label class="form-label text-capitalize">' + f + '</label>' +
+                                    '<input type="' + (isNum ? 'number' : 'text') + '" id="inp_' + f + '" class="form-control" placeholder="' + f + '" required>';
+                    container.appendChild(col);
+                });
+
+                // Build Table Headers
+                const thRow = document.getElementById('tableHead');
+                thRow.innerHTML = '';
+                schemaFields.forEach(f => {
+                    const th = document.createElement('th');
+                    th.className = 'text-capitalize';
+                    th.innerText = f;
+                    thRow.appendChild(th);
+                });
+                const thAct = document.createElement('th');
+                thAct.innerText = 'Actions';
+                thRow.appendChild(thAct);
+
+                loadData();
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function loadData() {
+            if (!endpoint) return;
+            const res = await fetch(endpoint);
+            const data = await res.json();
+            const tb = document.getElementById('tableBody');
+            tb.innerHTML = '';
+            data.forEach(item => {
+                const tr = document.createElement('tr');
+                let colsHtml = '';
+                schemaFields.forEach(f => {
+                    colsHtml += '<td>' + (item[f] !== undefined ? item[f] : '') + '</td>';
+                });
+                colsHtml += '<td>' +
+                    '<button class="btn btn-sm btn-warning me-1" onclick="editItem(' + item.id + ')">Edit (PUT)</button>' +
+                    '<button class="btn btn-sm btn-info me-1" onclick="patchItem(' + item.id + ')">Patch</button>' +
+                    '<button class="btn btn-sm btn-danger" onclick="deleteItem(' + item.id + ')">Delete</button>' +
+                    '</td>';
+                tr.innerHTML = colsHtml;
+                tb.appendChild(tr);
+            });
+        }
+
+        document.getElementById('recordForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const alertBox = document.getElementById('statusAlert');
+            alertBox.className = 'alert d-none';
+
+            const payload = {};
+            schemaFields.forEach(f => {
+                const el = document.getElementById('inp_' + f);
+                if (el) {
+                    payload[f] = el.type === 'number' ? Number(el.value) : el.value;
+                }
+            });
+
+            const method = isEditing ? 'PUT' : 'POST';
+            const url = isEditing ? endpoint + '/' + payload.id : endpoint;
+
+            const res = await fetch(url, {
+                method: method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+
+            if (!res.ok) {
+                alertBox.className = 'alert alert-danger';
+                alertBox.innerText = 'HTTP ' + res.status + ': ' + (data.message || data.error || 'Request failed');
+            } else {
+                alertBox.className = 'alert alert-success';
+                alertBox.innerText = method + ' Success (HTTP ' + res.status + '): ' + (data.message || 'Operation successful');
+                resetForm();
+                loadData();
+            }
+        });
+
+        async function editItem(id) {
+            const res = await fetch(endpoint + '/' + id);
+            if (res.ok) {
+                const item = await res.json();
+                schemaFields.forEach(f => {
+                    const el = document.getElementById('inp_' + f);
+                    if (el) el.value = item[f] !== undefined ? item[f] : '';
+                });
+                document.getElementById('inp_id').readOnly = true;
+                isEditing = true;
+                document.getElementById('formTitle').innerText = '✏️ Edit Record (PUT)';
+                document.getElementById('saveBtn').innerText = 'Update Record';
+            }
+        }
+
+        async function patchItem(id) {
+            const updateField = schemaFields[1] || 'name';
+            const val = prompt('Enter new value for ' + updateField + ' (PATCH):');
+            if (val) {
+                const body = {};
+                body[updateField] = val;
+                const res = await fetch(endpoint + '/' + id, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                const data = await res.json();
+                alert('PATCH Response (Status ' + res.status + '): ' + (data.message || 'Updated'));
+                loadData();
+            }
+        }
+
+        async function deleteItem(id) {
+            if (confirm('Delete record ID: ' + id + '?')) {
+                const res = await fetch(endpoint + '/' + id, { method: 'DELETE' });
+                const data = await res.json();
+                alert('DELETE Response (Status ' + res.status + '): ' + (data.message || 'Deleted'));
+                loadData();
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('recordForm').reset();
+            if (document.getElementById('inp_id')) document.getElementById('inp_id').readOnly = false;
+            isEditing = false;
+            document.getElementById('formTitle').innerText = '➕ Add / Update Record';
+            document.getElementById('saveBtn').innerText = 'Submit Record';
+        }
+
+        initPage();
+    </script>
+</body>
+</html>

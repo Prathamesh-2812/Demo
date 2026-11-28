@@ -1,0 +1,77 @@
+================================================================================
+  ASSIGNMENT 4: ANDROID DIALOG BOXES - एका विशिष्ट प्रश्नाचा कोड दुसऱ्या ॲपमध्ये कसा टाकायचा?
+  (HOW TO COPY & RUN A SPECIFIC QUESTION IN A NEW ANDROID APP)
+================================================================================
+
+जर तुम्हाला या प्रोजेक्टमधील कोणताही १ प्रश्न (उदा. Q1, Q2, Q3, Q4, Q20 इत्यादी) घेऊन तो एका
+नवीन स्वतंत्र Android Studio ॲपमध्ये चालवायचा असेल, तर खालील ५ सोप्या स्टेप्स फॉलो करा:
+
+--------------------------------------------------------------------------------
+STEP 1: DIALOG XML लेआउट फाईल कॉपी करा (लागत असल्यास)
+--------------------------------------------------------------------------------
+- जर त्या प्रश्नात Custom Dialog असेल (उदा. Q3, Q4, Q5, Q8, Q11, Q15, Q19, Q20):
+  1. या प्रोजेक्टमधील 'app/src/main/res/layout/' मधील dialog फाईल कॉपी करा
+     (उदा. Q3 साठी 'dialog_event_registration.xml', Q4 साठी 'dialog_custom_login.xml').
+  2. तुमच्या नवीन ॲपच्या 'res/layout/' फोल्डरमध्ये पेस्ट करा.
+
+--------------------------------------------------------------------------------
+STEP 2: ACTIVITY LAYOUT XML कोड कॉपी करा
+--------------------------------------------------------------------------------
+1. या प्रोजेक्टमधील संबंधित layout फाईल उघडा (उदा. Q1 साठी 'activity_student_exit.xml', Q2 साठी 'activity_appointment_booking.xml').
+2. त्यातील संपूर्ण कोड (Ctrl+A -> Ctrl+C) कॉपी करा.
+3. तुमच्या नवीन ॲपच्या 'res/layout/activity_main.xml' मधील सर्व जुना कोड काढून 
+   हा कॉपी केलेला कोड पेस्ट करा.
+
+--------------------------------------------------------------------------------
+STEP 3: JAVA CODE ('MainActivity.java') कॉपी करा
+--------------------------------------------------------------------------------
+1. या प्रोजेक्टमधील त्या प्रश्नाची Java फाईल उघडा (उदा. Q1 साठी 'StudentExitActivity.java', Q2 साठी 'AppointmentBookingActivity.java').
+2. कोड कॉपी करताना खालील ३ गोष्टी लक्षात ठेवा:
+   a) PACKAGE NAME: नवीन ॲपची पहिली ओळ (उदा. package com.example.myproject;) तशीच ठेवा.
+   b) CLASS NAME: क्लासचे नाव नेहमी 'MainActivity' ठेवा:
+      public class MainActivity extends AppCompatActivity { ... }
+   c) SETCONTENTVIEW: onCreate() मध्ये लेआउटचे नाव मॅच करा:
+      setContentView(R.layout.activity_main);
+3. बाकी सर्व लॉजिक (AlertDialog, DatePickerDialog, TimePickerDialog, Custom Dialog इत्यादी) 
+   जसे आहे तसेच कॉपी करा.
+
+--------------------------------------------------------------------------------
+STEP 4: DRAWABLE / इमेज कॉपी करा
+--------------------------------------------------------------------------------
+- या प्रोजेक्टच्या 'res/drawable/' मधून:
+  - 'card_background.xml'
+  - 'card_background_primary.xml'
+  - 'dialog_rounded_bg.xml'
+  - संबंधित आयकॉन किंवा इमेज (उदा. 'ic_user_avatar.xml', 'ic_alarm.xml', 'ic_product_headphones.xml', 'ic_nature.xml')
+  कॉपी करून तुमच्या नवीन ॲपच्या 'res/drawable/' मध्ये पेस्ट करा.
+
+--------------------------------------------------------------------------------
+STEP 5: COLORS.XML आणि THEMES.XML तपासा
+--------------------------------------------------------------------------------
+- तुमच्या नवीन ॲपच्या 'res/values/colors.xml' मध्ये प्राथमिक कलर्स (colorPrimary, colorPrimaryDark, colorAccent, colorSuccess) असल्याची खात्री करा.
+- तुमच्या 'res/values/themes.xml' मध्ये 'Theme.MaterialComponents.DayNight.DarkActionBar' ठेवा जेणेकरून डायलॉग आणि ॲक्शनबार योग्य दिसतील.
+
+================================================================================
+  ALL 20 PRACTICALS QUICK REFERENCE
+================================================================================
+1.  Student Exit Confirmation         -> StudentExitActivity.java | activity_student_exit.xml
+2.  Appointment Booking System        -> AppointmentBookingActivity.java | activity_appointment_booking.xml
+3.  Event Registration Dialog         -> EventRegistrationActivity.java | activity_event_registration.xml + dialog_event_registration.xml
+4.  Custom Login System               -> CustomLoginActivity.java | activity_custom_login.xml + dialog_custom_login.xml
+5.  Profile Information Dialog        -> ProfileInfoDialogActivity.java | activity_profile_info_dialog.xml + dialog_profile_info.xml
+6.  Online File Upload Simulation     -> FileUploadSimulationActivity.java | activity_file_upload_simulation.xml
+7.  Student Data Loading Screen       -> StudentDataLoadingActivity.java | activity_student_data_loading.xml
+8.  Hotel Room Booking Dialog         -> HotelBookingActivity.java | activity_hotel_booking.xml + dialog_hotel_booking.xml
+9.  Date and Time Scheduler           -> DateTimeSchedulerActivity.java | activity_date_time_scheduler.xml
+10. Delete Confirmation Dialog        -> DeleteConfirmationActivity.java | activity_delete_confirmation.xml
+11. Feedback Custom Dialog            -> FeedbackDialogActivity.java | activity_feedback_dialog.xml + dialog_feedback.xml
+12. Registration Confirmation Dialog  -> RegistrationConfirmationActivity.java | activity_registration_confirmation.xml
+13. Multiple Date Selection Interface -> MultipleDateSelectionActivity.java | activity_multiple_date_selection.xml
+14. Alarm Time Selection App          -> AlarmTimeSelectionActivity.java | activity_alarm_time_selection.xml
+15. Custom Product Details Dialog     -> ProductDetailsDialogActivity.java | activity_product_details_dialog.xml + dialog_product_details.xml
+16. Download Progress Simulation      -> DownloadProgressActivity.java | activity_download_progress.xml
+17. Exam Schedule Application         -> ExamScheduleActivity.java | activity_exam_schedule.xml
+18. Payment Confirmation Dialog       -> PaymentConfirmationActivity.java | activity_payment_confirmation.xml
+19. Image Preview Dialog              -> ImagePreviewDialogActivity.java | activity_image_preview_dialog.xml + dialog_image_preview.xml
+20. Complete Registration System      -> CompleteRegistrationActivity.java | activity_complete_registration.xml + dialog_confirm_registration.xml
+================================================================================

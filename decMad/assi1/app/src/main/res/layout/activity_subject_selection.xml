@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F6F9"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Subject Selection"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#1976D2"
+            android:gravity="center"
+            android:layout_marginBottom="20dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_background"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Choose your Subjects:"
+                android:textColor="#212121"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp" />
+
+            <CheckBox
+                android:id="@+id/cbSubMaths"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Applied Mathematics"
+                android:textSize="15sp"
+                android:layout_marginBottom="6dp" />
+
+            <CheckBox
+                android:id="@+id/cbSubPhysics"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Engineering Physics"
+                android:textSize="15sp"
+                android:layout_marginBottom="6dp" />
+
+            <CheckBox
+                android:id="@+id/cbSubDataStruct"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Data Structures &amp; Algorithms"
+                android:textSize="15sp"
+                android:layout_marginBottom="6dp" />
+
+            <CheckBox
+                android:id="@+id/cbSubOS"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Operating Systems"
+                android:textSize="15sp"
+                android:layout_marginBottom="6dp" />
+
+            <CheckBox
+                android:id="@+id/cbSubCompNetworks"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Computer Networks"
+                android:textSize="15sp"
+                android:layout_marginBottom="16dp" />
+
+            <Button
+                android:id="@+id/btnDisplaySubjects"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Display Selected Subjects"
+                android:layout_marginBottom="14dp" />
+
+            <TextView
+                android:id="@+id/tvSubjectsResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="15sp"
+                android:textColor="#1976D2"
+                android:padding="8dp" />
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Back to Menu"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp" />
+
+    </LinearLayout>
+</ScrollView>
+

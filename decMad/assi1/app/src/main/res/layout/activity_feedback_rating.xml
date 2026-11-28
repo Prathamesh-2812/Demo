@@ -1,0 +1,151 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F6F9"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Feedback &amp; Rating"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#1976D2"
+            android:gravity="center"
+            android:layout_marginBottom="20dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_background"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="User Name:"
+                android:textColor="#333333"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp" />
+
+            <EditText
+                android:id="@+id/etFbUserName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Enter Name"
+                android:inputType="textPersonName"
+                android:padding="10dp"
+                android:background="@drawable/card_background"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Overall Rating:"
+                android:textColor="#333333"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp" />
+
+            <RadioGroup
+                android:id="@+id/rgFbRating"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp">
+
+                <RadioButton
+                    android:id="@+id/rbRate5"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="â­â­â­â­â­ Excellent (5/5)" />
+
+                <RadioButton
+                    android:id="@+id/rbRate4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="â­â­â­â­ Good (4/5)" />
+
+                <RadioButton
+                    android:id="@+id/rbRate3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="â­â­â­ Average (3/5)" />
+
+                <RadioButton
+                    android:id="@+id/rbRate2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="â­â­ Below Average (2/5)" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Service Categories:"
+                android:textColor="#333333"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp" />
+
+            <CheckBox
+                android:id="@+id/cbServQuality"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Product Quality" />
+
+            <CheckBox
+                android:id="@+id/cbServSupport"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Customer Support" />
+
+            <CheckBox
+                android:id="@+id/cbServDelivery"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="On-time Delivery" />
+
+            <CheckBox
+                android:id="@+id/cbServPricing"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Value for Money"
+                android:layout_marginBottom="14dp" />
+
+            <Button
+                android:id="@+id/btnSubmitFbRating"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Submit Feedback"
+                android:layout_marginBottom="14dp" />
+
+            <TextView
+                android:id="@+id/tvFbRatingResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="15sp"
+                android:textColor="#212121"
+                android:background="#EDE7F6"
+                android:padding="12dp"
+                android:lineSpacingExtra="4dp"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Back to Menu"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp" />
+
+    </LinearLayout>
+</ScrollView>
+

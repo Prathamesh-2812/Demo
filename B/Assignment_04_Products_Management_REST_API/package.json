@@ -1,0 +1,12 @@
+{
+  "name": "assignment_04_products_management_rest_api",
+  "version": "1.0.0",
+  "description": "Assignment 4 \u2013 Products Management REST API",
+  "main": "mobiles.js",
+  "scripts": {
+    "start": "node mobiles.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

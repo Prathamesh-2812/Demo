@@ -1,0 +1,12 @@
+{
+  "name": "assignment_06_student_management_system_html",
+  "version": "1.0.0",
+  "description": "Assignment 6 \u2013 Student Management System",
+  "main": "employee.js",
+  "scripts": {
+    "start": "node employee.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

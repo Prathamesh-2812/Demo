@@ -1,0 +1,12 @@
+{
+  "name": "assignment_03_basic_web_server",
+  "version": "1.0.0",
+  "description": "Assignment 3 \u2013 Basic Web Server Using Node.js and Express.js",
+  "main": "college.js",
+  "scripts": {
+    "start": "node college.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

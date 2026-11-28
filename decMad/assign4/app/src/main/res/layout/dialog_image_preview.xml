@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/dialog_rounded_bg"
+    android:padding="20dp"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:id="@+id/tvPreviewTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Image Preview"
+        android:textColor="#1976D2"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp" />
+
+    <ImageView
+        android:id="@+id/ivPreviewLarge"
+        android:layout_width="220dp"
+        android:layout_height="180dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_nature"
+        android:contentDescription="Large Image"
+        android:background="#FAFAFA"
+        android:padding="8dp"
+        android:layout_marginBottom="14dp" />
+
+    <TextView
+        android:id="@+id/tvPreviewDetails"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Resolution: 1920 x 1080\nFile Size: 2.8 MB | Format: PNG\nCategory: Nature &amp; Landscape"
+        android:textColor="#424242"
+        android:textSize="13sp"
+        android:lineSpacingExtra="3dp"
+        android:background="@drawable/card_background"
+        android:padding="10dp"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btnDismissPreview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Close Preview"
+        android:backgroundTint="#1976D2"
+        android:textColor="#FFFFFF" />
+</LinearLayout>

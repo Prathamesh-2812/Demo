@@ -1,0 +1,12 @@
+{
+  "name": "assignment_07_book_management_system_html",
+  "version": "1.0.0",
+  "description": "Assignment 7 \u2013 Book Management System",
+  "main": "library.js",
+  "scripts": {
+    "start": "node library.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

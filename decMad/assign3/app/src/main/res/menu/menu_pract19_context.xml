@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/ctx_gal_info"
+        android:title="View Image Info" />
+    <item
+        android:id="@+id/ctx_gal_invert"
+        android:title="Invert / Grayscale Filter" />
+    <item
+        android:id="@+id/ctx_gal_reset"
+        android:title="Reset All Adjustments" />
+</menu>

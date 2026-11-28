@@ -1,0 +1,184 @@
+================================================================================
+  ASSIGNMENT 3: ANDROID MENUS - एका विशिष्ट प्रश्नाचा कोड दुसऱ्या ॲपमध्ये कसा टाकायचा?
+  (HOW TO COPY & RUN A SPECIFIC QUESTION IN A NEW ANDROID APP)
+================================================================================
+
+जर तुम्हाला या प्रोजेक्टमधील कोणताही १ प्रश्न (उदा. Q4, Q5, Q1 इत्यादी) घेऊन तो एका
+नवीन स्वतंत्र Android Studio ॲपमध्ये चालवायचा असेल, तर खालील ५ सोप्या स्टेप्स फॉलो करा:
+
+--------------------------------------------------------------------------------
+STEP 1: MENU XML फाईल कॉपी करा (सर्वात महत्त्वाचे)
+--------------------------------------------------------------------------------
+1. नवीन ॲपमध्ये डाव्या बाजूला 'app' -> 'src' -> 'main' -> 'res' फोल्डरवर Right Click करा.
+2. New -> Android Resource Directory निवडा.
+3. 'Resource type' ड्रॉपडाउनमधून 'menu' निवडा आणि OK दाबा. (नवीन 'menu' फोल्डर बनेल).
+4. या प्रोजेक्टच्या 'app/src/main/res/menu/' मधील त्या प्रश्नाची XML फाईल कॉपी करा 
+   आणि नवीन ॲपच्या 'res/menu/' मध्ये पेस्ट करा.
+   (उदा. Question 4 साठी 'menu_pract4.xml')
+
+--------------------------------------------------------------------------------
+STEP 2: LAYOUT XML कोड कॉपी करा
+--------------------------------------------------------------------------------
+1. या प्रोजेक्टमधील संबंधित layout फाईल उघडा (उदा. 'activity_image_management.xml').
+2. त्यातील संपूर्ण कोड (Ctrl+A -> Ctrl+C) कॉपी करा.
+3. तुमच्या नवीन ॲपच्या 'res/layout/activity_main.xml' मधील सर्व जुना कोड काढून 
+   हा कॉपी केलेला कोड पेस्ट करा.
+
+--------------------------------------------------------------------------------
+STEP 3: JAVA CODE ('MainActivity.java') कॉपी करा
+--------------------------------------------------------------------------------
+1. या प्रोजेक्टमधील त्या प्रश्नाची Java फाईल उघडा (उदा. 'ImageManagementActivity.java').
+2. कोड कॉपी करताना खालील ३ गोष्टी लक्षात ठेवा:
+   a) PACKAGE NAME: नवीन ॲपची पहिली ओळ (उदा. package com.example.myproject;) तशीच ठेवा.
+   b) CLASS NAME: क्लासचे नाव नेहमी 'MainActivity' ठेवा:
+      public class MainActivity extends AppCompatActivity { ... }
+   c) SETCONTENTVIEW: onCreate() मध्ये लेआउटचे नाव मॅच करा:
+      setContentView(R.layout.activity_main);
+3. बाकी सर्व लॉजिक (onCreateContextMenu, onOptionsItemSelected, PopupMenu इत्यादी) 
+   जसे आहे तसेच कॉपी करा.
+
+--------------------------------------------------------------------------------
+STEP 4: DRAWABLE / इमेज कॉपी करा (लागत असल्यास)
+--------------------------------------------------------------------------------
+- जर तो प्रश्न फोटो/इमेजचा असेल (उदा. Q4, Q7, Q10, Q14, Q19):
+  या प्रोजेक्टच्या 'res/drawable/' मधून इमेज (उदा. 'ic_mountain.xml') कॉपी करून 
+  नवीन ॲपच्या 'res/drawable/' मध्ये पेस्ट करा.
+- किंवा कोणताही तुमचा फोटो टाका आणि XML मध्ये android:src="@drawable/tumcha_photo" द्या.
+
+--------------------------------------------------------------------------------
+STEP 5: THEME तपासा (OPTIONS MENU साठी)
+--------------------------------------------------------------------------------
+- जर प्रश्न Options Menu चा असेल (Q1, Q2, Q6, Q8, Q9, Q13, Q15, Q17, Q18, Q19, Q20):
+  स्क्रीनच्या वर उजव्या बाजूला ३-डॉट (Overflow Menu) दिसण्यासाठी Action Bar आवश्यक असतो.
+- नवीन ॲपच्या 'res/values/themes.xml' मध्ये थीम तपासा:
+  <style name="Theme.YourApp" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+  (किंवा parent="Theme.AppCompat.Light.DarkActionBar")
+
+
+================================================================================
+  सर्व २० प्रश्नांची फाईल मॅपिंग यादी (ALL 20 QUESTIONS FILE CHEAT SHEET)
+================================================================================
+
+Q1. Student Information App (Options Menu)
+   - Java File:   StudentInformationActivity.java
+   - Layout File: activity_student_information.xml
+   - Menu File:   menu_pract1.xml
+   - Drawable:    card_background.xml
+
+Q2. Advanced Text Formatting App (Options Menu)
+   - Java File:   AdvancedTextFormattingActivity.java
+   - Layout File: activity_advanced_text_formatting.xml
+   - Menu File:   menu_pract2.xml
+   - Drawable:    card_background.xml
+
+Q3. Text Editing Application (Context Menu on TextView)
+   - Java File:   TextEditingActivity.java
+   - Layout File: activity_text_editing.xml
+   - Menu File:   menu_pract3.xml
+   - Drawable:    card_background.xml
+
+Q4. Image Management Application (Context Menu on ImageView)
+   - Java File:   ImageManagementActivity.java
+   - Layout File: activity_image_management.xml
+   - Menu File:   menu_pract4.xml
+   - Drawable:    ic_mountain.xml, card_background.xml
+
+Q5. Popup Menu Based Calculator (Popup Menu)
+   - Java File:   PopupMenuCalculatorActivity.java
+   - Layout File: activity_popup_menu_calculator.xml
+   - Menu File:   menu_pract5.xml
+   - Drawable:    card_background.xml
+
+Q6. Dynamic Theme Selection App (Nested Options Menu)
+   - Java File:   DynamicThemeSelectionActivity.java
+   - Layout File: activity_dynamic_theme_selection.xml
+   - Menu File:   menu_pract6.xml
+   - Drawable:    card_background.xml
+
+Q7. Advanced Gallery Application (Options + Popup Menu)
+   - Java File:   AdvancedGalleryActivity.java
+   - Layout File: activity_advanced_gallery.xml
+   - Menu Files:  menu_pract7_options.xml, menu_pract7_popup.xml
+   - Drawables:   ic_mountain.xml, ic_nature.xml, ic_city.xml, ic_tech.xml
+
+Q8. Text Alignment and Size Controller (Nested Options Menu)
+   - Java File:   TextAlignmentSizeActivity.java
+   - Layout File: activity_text_alignment_size.xml
+   - Menu File:   menu_pract8.xml
+   - Drawable:    card_background.xml
+
+Q9. College Information Menu App (Options Menu)
+   - Java File:   CollegeInformationActivity.java
+   - Layout File: activity_college_information.xml
+   - Menu File:   menu_pract9.xml
+   - Drawable:    card_background.xml
+
+Q10. Image Sharing Interface (Context Menu)
+   - Java File:   ImageSharingActivity.java
+   - Layout File: activity_image_sharing.xml
+   - Menu File:   menu_pract10.xml
+   - Drawable:    ic_nature.xml, card_background.xml
+
+Q11. Font Customization Application (Popup Menu)
+   - Java File:   FontCustomizationActivity.java
+   - Layout File: activity_font_customization.xml
+   - Menu File:   menu_pract11.xml
+   - Drawable:    card_background.xml
+
+Q12. Color and Background Controller (Popup Menu)
+   - Java File:   ColorBackgroundControllerActivity.java
+   - Layout File: activity_color_background_controller.xml
+   - Menu File:   menu_pract12.xml
+   - Drawable:    card_background.xml
+
+Q13. Student Result Menu Application (Options Menu)
+   - Java File:   StudentResultMenuActivity.java
+   - Layout File: activity_student_result_menu.xml
+   - Menu File:   menu_pract13.xml
+   - Drawable:    card_background.xml
+
+Q14. Photo Editing Menu Application (Popup Menu)
+   - Java File:   PhotoEditingMenuActivity.java
+   - Layout File: activity_photo_editing_menu.xml
+   - Menu File:   menu_pract14.xml
+   - Drawable:    ic_city.xml, card_background.xml
+
+Q15. Multi-Level Settings Application (Nested Options Menu)
+   - Java File:   MultiLevelSettingsActivity.java
+   - Layout File: activity_multi_level_settings.xml
+   - Menu File:   menu_pract15.xml
+   - Drawable:    card_background.xml
+
+Q16. Document Management Menu (Context Menu)
+   - Java File:   DocumentManagementActivity.java
+   - Layout File: activity_document_management.xml
+   - Menu File:   menu_pract16.xml
+   - Drawable:    ic_document.xml, card_background.xml
+
+Q17. Dynamic Profile Customization (Options Menu)
+   - Java File:   DynamicProfileCustomizationActivity.java
+   - Layout File: activity_dynamic_profile_customization.xml
+   - Menu File:   menu_pract17.xml
+   - Drawable:    ic_user_avatar.xml, card_background.xml
+
+Q18. Food Category Menu Application (Options + Popup Menu)
+   - Java File:   FoodCategoryMenuActivity.java
+   - Layout File: activity_food_category_menu.xml
+   - Menu Files:  menu_pract18_options.xml, menu_pract18_popup.xml
+   - Drawable:    ic_food.xml, card_background.xml
+
+Q19. Interactive Image Gallery (Options + Context + Popup Menu)
+   - Java File:   InteractiveImageGalleryActivity.java
+   - Layout File: activity_interactive_image_gallery.xml
+   - Menu Files:  menu_pract19_options.xml, menu_pract19_context.xml, menu_pract19_popup.xml
+   - Drawables:   ic_mountain.xml, ic_city.xml, ic_nature.xml, ic_tech.xml
+
+Q20. Complete Text Formatting System (Hierarchical Options Menu)
+   - Java File:   CompleteTextFormattingActivity.java
+   - Layout File: activity_complete_text_formatting.xml
+   - Menu File:   menu_pract20.xml
+   - Drawable:    card_background.xml
+
+================================================================================
+Done! All steps and files are listed above.
+================================================================================

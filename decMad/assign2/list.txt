@@ -1,0 +1,123 @@
+Assignment 2 – ImageView, ToggleButton, Toast & Snackbar
+Intermediate Practical Level – Complete List
+================================================================================
+
+1. Student Profile Management App
+   Description: Display student photo and details using ImageView and TextView. Provide Follow and Unfollow functionality using ToggleButton and Snackbar.
+   Activity   : StudentProfileActivity.java
+   Layout     : activity_student_profile.xml
+   Components : ImageView, TextView, ToggleButton, Snackbar
+
+2. Dynamic Photo Gallery
+   Description: Create an application to display multiple images using ImageView with Next, Previous and Reset buttons.
+   Activity   : PhotoGalleryActivity.java
+   Layout     : activity_photo_gallery.xml
+   Components : ImageView, Button (Next, Previous, Reset), TextView, Toast
+
+3. Online Login and Validation App
+   Description: Accept username and password. Display appropriate Toast messages for empty fields and successful login.
+   Activity   : OnlineLoginActivity.java
+   Layout     : activity_online_login.xml
+   Components : EditText (Username, Password), Button (Login, Clear), TextView, Toast
+
+4. Smart Light Controller
+   Description: Create an application using multiple ToggleButtons to control different bulb images. Display the ON/OFF status using Snackbar.
+   Activity   : SmartLightActivity.java
+   Layout     : activity_smart_light.xml
+   Components : ImageView (Bulbs), ToggleButton (Living Room, Bedroom, Kitchen), Snackbar
+
+5. Image Gallery with Selection
+   Description: Display multiple image selection buttons. When the user selects an image, update ImageView and show the selected image name using Toast.
+   Activity   : ImageSelectionActivity.java
+   Layout     : activity_image_selection.xml
+   Components : ImageView, Button (Selection), TextView, Toast
+
+6. Quiz Competition App
+   Description: Create a quiz application with multiple questions and RadioButtons. Display correct answer feedback using Toast and wrong answer feedback using Snackbar with Try Again action.
+   Activity   : QuizCompetitionActivity.java
+   Layout     : activity_quiz_competition.xml
+   Components : RadioGroup, RadioButton, Button, Toast, Snackbar (with Action)
+
+7. Profile Follow System
+   Description: Display user profile pictures and names. Implement Follow/Unfollow functionality and display different Snackbar messages for each user.
+   Activity   : ProfileFollowActivity.java
+   Layout     : activity_profile_follow.xml
+   Components : ImageView (User Avatars), TextView (User details), ToggleButton (Follow), Snackbar
+
+8. Background Theme Controller
+   Description: Create an application with ToggleButton to switch between Light and Dark themes and update background, text color and status message.
+   Activity   : ThemeControllerActivity.java
+   Layout     : activity_theme_controller.xml
+   Components : ToggleButton, ImageView, TextView, Toast, Dynamic Theme Colors
+
+9. Internet Connection Simulator
+   Description: Create an application to simulate Internet ON/OFF using ToggleButton and display connection status using Snackbar.
+   Activity   : InternetSimulatorActivity.java
+   Layout     : activity_internet_simulator.xml
+   Components : ToggleButton, ImageView (Network status), TextView, Snackbar (with Action)
+
+10. Undo Text Editing App
+    Description: Display default text in TextView. Change the text on Button click and provide an UNDO action using Snackbar to restore the previous text.
+    Activity   : UndoTextActivity.java
+    Layout     : activity_undo_text.xml
+    Components : TextView, EditText, Button, Snackbar (with UNDO Action)
+
+11. Product Image Viewer
+    Description: Create an application to display product images with Next and Previous buttons and show product details when the image changes.
+    Activity   : ProductImageViewerActivity.java
+    Layout     : activity_product_image_viewer.xml
+    Components : ImageView, TextView (Price, Specs), Button (Next, Previous), Toast
+
+12. Student Attendance Status App
+    Description: Use ToggleButton to mark students Present or Absent. Display corresponding status messages using Snackbar.
+    Activity   : StudentAttendanceActivity.java
+    Layout     : activity_student_attendance.xml
+    Components : ImageView, TextView, ToggleButton (Present/Absent), Button, Snackbar, Toast
+
+13. Music Player Interface Simulation
+    Description: Create an application with Play/Pause ToggleButton, ImageView and TextView to change the displayed playback state.
+    Activity   : MusicPlayerActivity.java
+    Layout     : activity_music_player.xml
+    Components : ImageView (Album Art), ToggleButton (Play/Pause), TextView (Status, Song), Snackbar
+
+14. Multiple Image Slideshow
+    Description: Create an application to change images using Next and Previous buttons and display the current image position.
+    Activity   : ImageSlideshowActivity.java
+    Layout     : activity_image_slideshow.xml
+    Components : ImageView, Button (Next, Prev), TextView (Position "X of Y"), Toast
+
+15. User Registration Validation App
+    Description: Accept username and password, validate empty fields and display appropriate Toast messages.
+    Activity   : UserRegistrationActivity.java
+    Layout     : activity_user_registration.xml
+    Components : EditText (Username, Email, Password, Confirm Password), Button, Toast
+
+16. Like and Dislike Application
+    Description: Display an image or post with Like/Unlike ToggleButton and show Snackbar messages based on selection.
+    Activity   : LikeDislikeActivity.java
+    Layout     : activity_like_dislike.xml
+    Components : ImageView (Post Image, Avatar), ToggleButton (Like/Unlike), TextView (Count), Snackbar
+
+17. WiFi and Bluetooth Control Simulator
+    Description: Create two ToggleButtons to simulate WiFi and Bluetooth ON/OFF states and display corresponding Snackbar messages.
+    Activity   : WifiBluetoothActivity.java
+    Layout     : activity_wifi_bluetooth.xml
+    Components : ToggleButton (WiFi, Bluetooth), ImageView, TextView, Snackbar
+
+18. Image-Based Product Selection
+    Description: Display product images and provide selection buttons. Show the selected product details using TextView and Toast.
+    Activity   : ProductSelectionActivity.java
+    Layout     : activity_product_selection.xml
+    Components : ImageView, Button (Categories), TextView (Details), Toast
+
+19. Online Examination Result App
+    Description: Display questions with RadioButtons, calculate the score and show result feedback using Toast and Snackbar.
+    Activity   : OnlineExamResultActivity.java
+    Layout     : activity_online_exam_result.xml
+    Components : RadioGroup, RadioButton, Button, Toast, Snackbar (with Action)
+
+20. Interactive Profile Dashboard
+    Description: Display profile picture, username, Follow ToggleButton and status messages. Change profile status dynamically using Snackbar.
+    Activity   : ProfileDashboardActivity.java
+    Layout     : activity_profile_dashboard.xml
+    Components : ImageView (Profile Picture), ToggleButton (Follow), TextView (Status, Stats), Button, Snackbar (with Action)

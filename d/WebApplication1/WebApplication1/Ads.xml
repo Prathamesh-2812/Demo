@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Advertisements>
+  <Ad>
+    <ImageUrl>https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&amp;auto=format&amp;fit=crop&amp;q=60</ImageUrl>
+    <NavigateUrl>https://dotnet.microsoft.com</NavigateUrl>
+    <AlternateText>Learn Modern ASP.NET Development</AlternateText>
+    <Impressions>40</Impressions>
+    <Keyword>technology</Keyword>
+    <Caption>Microsoft .NET Framework</Caption>
+  </Ad>
+  <Ad>
+    <ImageUrl>https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&amp;auto=format&amp;fit=crop&amp;q=60</ImageUrl>
+    <NavigateUrl>https://visualstudio.microsoft.com</NavigateUrl>
+    <AlternateText>Visual Studio IDE for Developers</AlternateText>
+    <Impressions>30</Impressions>
+    <Keyword>software</Keyword>
+    <Caption>Visual Studio IDE</Caption>
+  </Ad>
+  <Ad>
+    <ImageUrl>https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&amp;auto=format&amp;fit=crop&amp;q=60</ImageUrl>
+    <NavigateUrl>https://www.w3schools.com/asp</NavigateUrl>
+    <AlternateText>Web Development Tutorials and Courses</AlternateText>
+    <Impressions>30</Impressions>
+    <Keyword>education</Keyword>
+    <Caption>Web Development Tutorials</Caption>
+  </Ad>
+</Advertisements>

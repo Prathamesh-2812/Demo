@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Assign3">
+
+        <!-- Main Launcher Activity -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Assignment 3 Activities (1 - 20) -->
+        <activity android:name=".StudentInformationActivity" android:exported="false" />
+        <activity android:name=".AdvancedTextFormattingActivity" android:exported="false" />
+        <activity android:name=".TextEditingActivity" android:exported="false" />
+        <activity android:name=".ImageManagementActivity" android:exported="false" />
+        <activity android:name=".PopupMenuCalculatorActivity" android:exported="false" />
+        <activity android:name=".DynamicThemeSelectionActivity" android:exported="false" />
+        <activity android:name=".AdvancedGalleryActivity" android:exported="false" />
+        <activity android:name=".TextAlignmentSizeActivity" android:exported="false" />
+        <activity android:name=".CollegeInformationActivity" android:exported="false" />
+        <activity android:name=".ImageSharingActivity" android:exported="false" />
+        <activity android:name=".FontCustomizationActivity" android:exported="false" />
+        <activity android:name=".ColorBackgroundControllerActivity" android:exported="false" />
+        <activity android:name=".StudentResultMenuActivity" android:exported="false" />
+        <activity android:name=".PhotoEditingMenuActivity" android:exported="false" />
+        <activity android:name=".MultiLevelSettingsActivity" android:exported="false" />
+        <activity android:name=".DocumentManagementActivity" android:exported="false" />
+        <activity android:name=".DynamicProfileCustomizationActivity" android:exported="false" />
+        <activity android:name=".FoodCategoryMenuActivity" android:exported="false" />
+        <activity android:name=".InteractiveImageGalleryActivity" android:exported="false" />
+        <activity android:name=".CompleteTextFormattingActivity" android:exported="false" />
+
+    </application>
+
+</manifest>

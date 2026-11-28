@@ -1,0 +1,12 @@
+{
+  "name": "assignment_10_course_management_rest_api",
+  "version": "1.0.0",
+  "description": "Assignment 10 \u2013 Course Management REST API",
+  "main": "student.js",
+  "scripts": {
+    "start": "node student.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

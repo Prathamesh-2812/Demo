@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:title="Color">
+        <menu>
+            <item android:id="@+id/col_red" android:title="Red" />
+            <item android:id="@+id/col_green" android:title="Green" />
+            <item android:id="@+id/col_blue" android:title="Blue" />
+        </menu>
+    </item>
+    <item android:title="Alignment">
+        <menu>
+            <item android:id="@+id/align_left" android:title="Left" />
+            <item android:id="@+id/align_center" android:title="Center" />
+            <item android:id="@+id/align_right" android:title="Right" />
+        </menu>
+    </item>
+    <item android:title="Size">
+        <menu>
+            <item android:id="@+id/size_14" android:title="Small (14sp)" />
+            <item android:id="@+id/size_22" android:title="Medium (22sp)" />
+            <item android:id="@+id/size_30" android:title="Large (30sp)" />
+        </menu>
+    </item>
+</menu>

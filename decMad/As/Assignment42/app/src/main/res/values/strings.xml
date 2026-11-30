@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Assignment 4 - Custom AlertDialog</string>
+    <string name="main_title">Custom AlertDialog Demo</string>
+    <string name="main_subtitle">Tap the button below to view the custom dialog with profile picture and welcome message.</string>
+    <string name="btn_show_dialog">Show Profile Dialog</string>
+    <string name="dialog_profile_name">John Doe</string>
+    <string name="dialog_welcome_message">Welcome back to the application! We are thrilled to see you again. Have a wonderful and productive day!</string>
+    <string name="btn_close">Close</string>
+    <string name="profile_image_desc">Profile Picture</string>
+</resources>

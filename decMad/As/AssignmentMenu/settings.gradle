@@ -1,0 +1,52 @@
+pluginManagement {
+    repositories {
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+def localPropsFile = new File(settingsDir, "local.properties")
+def localProps = new Properties()
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+def currentSdk = localProps.getProperty("sdk.dir")
+if (!currentSdk || !new File(currentSdk).isDirectory()) {
+    def userHome = System.getProperty("user.home")
+    def localAppData = System.getenv("LOCALAPPDATA")
+    def candidates = [
+        System.getenv("ANDROID_HOME"),
+        System.getenv("ANDROID_SDK_ROOT"),
+        localAppData ? "${localAppData}\\Android\\Sdk" : null,
+        "${userHome}\\AppData\\Local\\Android\\Sdk",
+        "${userHome}/Library/Android/sdk",
+        "${userHome}/Android/Sdk"
+    ].findAll { it != null }
+    def detectedSdk = candidates.find { new File(it).isDirectory() }
+    if (detectedSdk) {
+        localProps.setProperty("sdk.dir", detectedSdk)
+        localPropsFile.withOutputStream {
+            localProps.store(it, "Auto-configured Android SDK path")
+        }
+    }
+}
+
+rootProject.name = "AssignmentMenu"
+include ':app'

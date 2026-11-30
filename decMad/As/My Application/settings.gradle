@@ -1,0 +1,51 @@
+pluginManagement {
+    repositories {
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "My Application"
+include ':app'
+
+// Auto-update local.properties sdk.dir if missing or pointing to another machine's path
+def localPropsFile = new File(settingsDir, "local.properties")
+def props = new Properties()
+if (localPropsFile.isFile()) {
+    localPropsFile.withInputStream { props.load(it) }
+}
+def configuredSdk = props.getProperty("sdk.dir")
+if (!configuredSdk || !new File(configuredSdk).isDirectory()) {
+    def userHome = System.getProperty("user.home")
+    def localAppData = System.getenv("LOCALAPPDATA")
+    def candidates = [
+        System.getenv("ANDROID_HOME"),
+        System.getenv("ANDROID_SDK_ROOT"),
+        localAppData ? new File(localAppData, "Android/Sdk").absolutePath : null,
+        userHome ? new File(userHome, "AppData/Local/Android/Sdk").absolutePath : null,
+        userHome ? new File(userHome, "Library/Android/sdk").absolutePath : null,
+        userHome ? new File(userHome, "Android/Sdk").absolutePath : null,
+    ].findAll { it != null && new File(it).isDirectory() }
+
+    if (!candidates.isEmpty()) {
+        props.setProperty("sdk.dir", candidates[0])
+        localPropsFile.withOutputStream { props.store(it, "Auto-configured by settings.gradle") }
+    }
+}

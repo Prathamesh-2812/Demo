@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#E0F2F1"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="36. Mobile Hotspot Simulator"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#004D40"
+        android:layout_marginBottom="32dp" />
+
+    <ImageView
+        android:id="@+id/ivHotspot"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
+        android:src="@drawable/ic_hotspot"
+        android:contentDescription="Hotspot Icon"
+        android:layout_marginBottom="20dp" />
+
+    <TextView
+        android:id="@+id/tvHotspotStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hotspot: OFF (No devices connected)"
+        android:textSize="16sp"
+        android:textColor="#004D40"
+        android:textStyle="bold"
+        android:layout_marginBottom="28dp" />
+
+    <ToggleButton
+        android:id="@+id/tbHotspot"
+        android:layout_width="180dp"
+        android:layout_height="wrap_content"
+        android:textOn="HOTSPOT ON"
+        android:textOff="HOTSPOT OFF"
+        android:checked="false"
+        android:textSize="14sp" />
+
+</LinearLayout>

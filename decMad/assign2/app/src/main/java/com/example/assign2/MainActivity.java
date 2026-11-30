@@ -31,7 +31,27 @@ public class MainActivity extends AppCompatActivity {
             "17. WiFi & Bluetooth Control Simulator",
             "18. Image-Based Product Selection",
             "19. Online Examination Result App",
-            "20. Interactive Profile Dashboard"
+            "20. Interactive Profile Dashboard",
+            "21. Flashlight Controller App",
+            "22. Image Zoom Controller",
+            "23. Audio Mute / Unmute Controller",
+            "24. Form Input Validation App",
+            "25. Rating & Feedback App",
+            "26. ImageView ScaleType Switcher",
+            "27. Airplane Mode Simulator",
+            "28. Shopping Cart with Undo",
+            "29. Password Visibility Switcher",
+            "30. Bookmark & Favorite App",
+            "31. Bluetooth Device Simulator",
+            "32. Motivational Quotes & Images",
+            "33. Image Alpha Controller",
+            "34. Auto-Rotate Simulator",
+            "35. Student Grade Evaluator",
+            "36. Mobile Hotspot Simulator",
+            "37. Dark & Light Theme Switcher",
+            "38. Dice Roll Simulator",
+            "39. Frame & Border Style Changer",
+            "40. Customer Feedback Form"
     };
 
     private final Class<?>[] activityClasses = {
@@ -54,7 +74,27 @@ public class MainActivity extends AppCompatActivity {
             WifiBluetoothActivity.class,
             ProductSelectionActivity.class,
             OnlineExamResultActivity.class,
-            ProfileDashboardActivity.class
+            ProfileDashboardActivity.class,
+            FlashlightActivity.class,
+            ImageZoomActivity.class,
+            AudioMuteActivity.class,
+            FormValidationActivity.class,
+            RatingFeedbackActivity.class,
+            ScaleTypeActivity.class,
+            AirplaneModeActivity.class,
+            ShoppingCartActivity.class,
+            PasswordVisibilityActivity.class,
+            BookmarkFavoriteActivity.class,
+            BluetoothSimulatorActivity.class,
+            MotivationalQuoteActivity.class,
+            ImageAlphaActivity.class,
+            AutoRotateSimulatorActivity.class,
+            StudentGradeActivity.class,
+            HotspotSimulatorActivity.class,
+            DarkModeThemeActivity.class,
+            DiceRollActivity.class,
+            FrameStyleActivity.class,
+            CustomerFeedbackActivity.class
     };
 
     @Override
@@ -68,8 +108,7 @@ public class MainActivity extends AppCompatActivity {
                 this,
                 R.layout.list_item_question,
                 R.id.tvQuestionItem,
-                practicalTitles
-        );
+                practicalTitles);
 
         lvQuestions.setAdapter(adapter);
 

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#E8EAF6"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="23. Audio Mute / Unmute"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#283593"
+        android:layout_marginBottom="32dp" />
+
+    <ImageView
+        android:id="@+id/ivSpeaker"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
+        android:src="@drawable/ic_volume_up"
+        android:contentDescription="Speaker Status"
+        android:layout_marginBottom="20dp" />
+
+    <TextView
+        android:id="@+id/tvSpeakerStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Audio: UNMUTED"
+        android:textSize="18sp"
+        android:textColor="#283593"
+        android:textStyle="bold"
+        android:layout_marginBottom="28dp" />
+
+    <ToggleButton
+        android:id="@+id/tbMute"
+        android:layout_width="160dp"
+        android:layout_height="wrap_content"
+        android:textOn="UNMUTE AUDIO"
+        android:textOff="MUTE AUDIO"
+        android:checked="false"
+        android:textSize="16sp" />
+
+</LinearLayout>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#E8F5E9"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="34. Auto-Rotate Simulator"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#1B5E20"
+        android:layout_marginBottom="32dp" />
+
+    <ImageView
+        android:id="@+id/ivRotateIcon"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
+        android:src="@drawable/ic_phone"
+        android:contentDescription="Auto-Rotate Icon"
+        android:layout_marginBottom="20dp" />
+
+    <TextView
+        android:id="@+id/tvRotateStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Auto-Rotate: OFF (Portrait Locked)"
+        android:textSize="16sp"
+        android:textColor="#2E7D32"
+        android:textStyle="bold"
+        android:layout_marginBottom="28dp" />
+
+    <ToggleButton
+        android:id="@+id/tbAutoRotate"
+        android:layout_width="180dp"
+        android:layout_height="wrap_content"
+        android:textOn="AUTO-ROTATE ON"
+        android:textOff="AUTO-ROTATE OFF"
+        android:checked="false"
+        android:textSize="14sp" />
+
+</LinearLayout>

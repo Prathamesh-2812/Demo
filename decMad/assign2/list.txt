@@ -121,3 +121,124 @@ Intermediate Practical Level – Complete List
     Activity   : ProfileDashboardActivity.java
     Layout     : activity_profile_dashboard.xml
     Components : ImageView (Profile Picture), ToggleButton (Follow), TextView (Status, Stats), Button, Snackbar (with Action)
+
+
+21. Flashlight Controller App
+    Description: Toggle flashlight/torch ON and OFF image states using ToggleButton and display Toast notification.
+    Activity   : FlashlightActivity.java
+    Layout     : activity_flashlight.xml
+    Components : ImageView, ToggleButton, TextView, Toast
+
+22. Image Zoom Controller
+    Description: Zoom in and zoom out an image in ImageView using two Buttons with Toast feedback showing zoom level.
+    Activity   : ImageZoomActivity.java
+    Layout     : activity_image_zoom.xml
+    Components : ImageView, Button (Zoom In, Zoom Out), Toast
+
+23. Audio Mute/Unmute Controller
+    Description: Switch between Mute and Unmute states using ToggleButton and display a Snackbar with an UNDO action.
+    Activity   : AudioMuteActivity.java
+    Layout     : activity_audio_mute.xml
+    Components : ImageView (Speaker), ToggleButton (Mute/Unmute), Snackbar (with UNDO)
+
+24. Form Input Validation App
+    Description: Validate email and password inputs, displaying error Toast on invalid input and Snackbar on successful validation.
+    Activity   : FormValidationActivity.java
+    Layout     : activity_form_validation.xml
+    Components : EditText (Email, Password), Button (Validate), Toast, Snackbar
+
+25. Rating and Feedback App
+    Description: Select a rating using RadioButtons and show selected rating feedback via Toast and Snackbar with Change action.
+    Activity   : RatingFeedbackActivity.java
+    Layout     : activity_rating_feedback.xml
+    Components : ImageView, RadioGroup, RadioButton, Button, Toast, Snackbar
+
+26. ImageView ScaleType Switcher
+    Description: Change ImageView scaleType (CENTER_CROP, FIT_CENTER, FIT_XY) using three Buttons with Toast notification.
+    Activity   : ScaleTypeActivity.java
+    Layout     : activity_scale_type.xml
+    Components : ImageView, Button (Crop, Fit, XY), TextView, Toast
+
+27. Airplane Mode Simulator
+    Description: Simulate Airplane Mode ON/OFF using ToggleButton and display a Snackbar with a Turn OFF action.
+    Activity   : AirplaneModeActivity.java
+    Layout     : activity_airplane_mode.xml
+    Components : ImageView (Flight), ToggleButton, TextView, Snackbar (with Action)
+
+28. Shopping Cart with Undo
+    Description: Implement an Add to Cart feature with ImageView and show a Snackbar with an UNDO option to remove item.
+    Activity   : ShoppingCartActivity.java
+    Layout     : activity_shopping_cart.xml
+    Components : ImageView (Product), Button (Add to Cart), TextView (Cart Count), Snackbar (with UNDO)
+
+29. Password Visibility Switcher
+    Description: Toggle password visibility (Show/Hide) in EditText using ToggleButton and show a Toast message.
+    Activity   : PasswordVisibilityActivity.java
+    Layout     : activity_password_visibility.xml
+    Components : EditText (Password), ToggleButton (Show/Hide), Toast
+
+30. Bookmark & Favorite App
+    Description: Implement a Favorite/Bookmark feature on an image using ToggleButton and show status via Snackbar.
+    Activity   : BookmarkFavoriteActivity.java
+    Layout     : activity_bookmark_favorite.xml
+    Components : ImageView (Card/Item), ToggleButton (Favorite), TextView, Snackbar
+
+31. Bluetooth Device Simulator
+    Description: Simulate Bluetooth device discovery and connection states using ToggleButton and Toast notifications.
+    Activity   : BluetoothSimulatorActivity.java
+    Layout     : activity_bluetooth_simulator.xml
+    Components : ImageView (Bluetooth icon), ToggleButton, TextView (Status), Toast
+
+32. Motivational Quote and Image Viewer
+    Description: Display different motivational quotes and matching images on Button click with Snackbar feedback.
+    Activity   : MotivationalQuoteActivity.java
+    Layout     : activity_motivational_quote.xml
+    Components : ImageView, TextView (Quote), Button (Next Quote), Snackbar
+
+33. Image Transparency (Alpha) Controller
+    Description: Change image alpha (transparency) using Increase and Decrease Buttons and display current alpha level using Toast.
+    Activity   : ImageAlphaActivity.java
+    Layout     : activity_image_alpha.xml
+    Components : ImageView, Button (Increase, Decrease), TextView (Alpha Level), Toast
+
+34. Screen Orientation / Auto-Rotate Simulator
+    Description: Switch between Auto-Rotate ON and OFF states using ToggleButton and display status using Snackbar.
+    Activity   : AutoRotateSimulatorActivity.java
+    Layout     : activity_auto_rotate_simulator.xml
+    Components : ImageView, ToggleButton, TextView, Snackbar
+
+35. Student Grade Evaluator
+    Description: Accept marks in EditText, evaluate Pass/Fail grade on Button click, and display result feedback using Toast.
+    Activity   : StudentGradeActivity.java
+    Layout     : activity_student_grade.xml
+    Components : EditText (Marks), Button (Check Grade), TextView (Result), Toast
+
+36. Mobile Hotspot Simulator
+    Description: Simulate Mobile Hotspot ON/OFF using ToggleButton and display warning/connection status via Snackbar.
+    Activity   : HotspotSimulatorActivity.java
+    Layout     : activity_hotspot_simulator.xml
+    Components : ImageView (Hotspot), ToggleButton, TextView, Snackbar
+
+37. Dark & Light Theme Mode Switcher
+    Description: Switch between Light Mode and Dark Mode using ToggleButton, changing background color and showing Snackbar.
+    Activity   : DarkModeThemeActivity.java
+    Layout     : activity_dark_mode_theme.xml
+    Components : ToggleButton, ImageView, TextView, Snackbar
+
+38. Dice Roll Simulator
+    Description: Roll a random dice on Button click, change the dice ImageView, and display the rolled number via Toast.
+    Activity   : DiceRollActivity.java
+    Layout     : activity_dice_roll.xml
+    Components : ImageView (Dice face), Button (Roll), TextView, Toast
+
+39. ImageView Border & Frame Style Changer
+    Description: Change ImageView frame/border style on Button click and confirm the selected style using Snackbar.
+    Activity   : FrameStyleActivity.java
+    Layout     : activity_frame_style.xml
+    Components : ImageView, Button (Style 1, Style 2, Style 3), Snackbar
+
+40. Customer Feedback Submission App
+    Description: Submit user feedback with ImageView, EditText, and Submit Button, showing a Snackbar with a Dismiss action.
+    Activity   : CustomerFeedbackActivity.java
+    Layout     : activity_customer_feedback.xml
+    Components : ImageView (Feedback Logo), EditText (Comment), Button (Submit), Snackbar (with Dismiss Action)

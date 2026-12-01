@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@+id/menu_inc" android:title="Increase Font Size" />
-    <item android:id="@+id/menu_dec" android:title="Decrease Font Size" />
-</menu>

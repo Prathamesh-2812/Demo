@@ -1,7 +1,0 @@
-- [ ] Add Kotlin and Compose dependencies to `libs.versions.toml`
-- [ ] Update root `build.gradle` with Kotlin and Compose Compiler plugins
-- [ ] Update `app/build.gradle` to enable Compose and add dependencies
-- [ ] Sync Gradle
-- [ ] Create `MainActivity.kt` with Compose implementation
-- [ ] Delete `MainActivity.java` and `activity_main.xml`
-- [ ] Verify build and UI

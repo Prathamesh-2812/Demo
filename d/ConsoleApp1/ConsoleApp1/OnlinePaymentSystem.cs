@@ -29,18 +29,18 @@ namespace ConsoleApp1
         string PaymentMethodName { get; }
         decimal Amount { get; set; }
 
-        event EventHandler<PaymentSuccessEventArgs>? PaymentSucceeded;
+        event EventHandler<PaymentSuccessEventArgs> PaymentSucceeded;
         bool ProcessPayment(decimal amount);
     }
 
     // Base helper class to share event invocation logic
     public abstract class BasePayment : IPayment
     {
-        public string TransactionId { get; protected set; } = Guid.NewGuid().ToString("N")[..8].ToUpper();
+        public string TransactionId { get; protected set; } = Guid.NewGuid().ToString("N").Substring(0, 8).ToUpper();
         public abstract string PaymentMethodName { get; }
         public decimal Amount { get; set; }
 
-        public event EventHandler<PaymentSuccessEventArgs>? PaymentSucceeded;
+        public event EventHandler<PaymentSuccessEventArgs> PaymentSucceeded;
 
         public abstract bool ProcessPayment(decimal amount);
 
@@ -89,7 +89,7 @@ namespace ConsoleApp1
         {
             if (amount <= 0) return false;
             Amount = amount;
-            string masked = CardNumber.Length >= 4 ? $"****-****-****-{CardNumber[^4..]}" : CardNumber;
+            string masked = CardNumber.Length >= 4 ? $"****-****-****-{CardNumber.Substring(CardNumber.Length - 4)}" : CardNumber;
             Console.WriteLine($"Authorizing Credit Card ({masked}) for {CardHolder}...");
             Console.WriteLine($"Charging ₹{Amount:N2} to Credit Card...");
             OnPaymentSucceeded();
@@ -114,7 +114,7 @@ namespace ConsoleApp1
         {
             if (amount <= 0) return false;
             Amount = amount;
-            string masked = CardNumber.Length >= 4 ? $"****-****-****-{CardNumber[^4..]}" : CardNumber;
+            string masked = CardNumber.Length >= 4 ? $"****-****-****-{CardNumber.Substring(CardNumber.Length - 4)}" : CardNumber;
             Console.WriteLine($"Verifying Debit Card ({masked}) with {BankName}...");
             Console.WriteLine($"Transferring ₹{Amount:N2} from Bank Account...");
             OnPaymentSucceeded();
@@ -192,14 +192,14 @@ namespace ConsoleApp1
                 }
 
                 Console.Write("\nMake another online payment? (y/n): ");
-                string? input = Console.ReadLine();
+                string input = Console.ReadLine();
                 repeat = !string.IsNullOrEmpty(input) ? char.ToLower(input[0]) : 'n';
 
             } while (repeat == 'y');
         }
 
         // Event handler method
-        private static void NotifyPaymentSuccess(object? sender, PaymentSuccessEventArgs e)
+        private static void NotifyPaymentSuccess(object sender, PaymentSuccessEventArgs e)
         {
             Console.WriteLine("\n[NOTIFICATION] >>> PAYMENT SUCCESSFUL! <<<");
             Console.WriteLine($"  Transaction ID : {e.TransactionId}");

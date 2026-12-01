@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace ConsoleApp1
 {
@@ -14,7 +14,7 @@ namespace ConsoleApp1
                 Console.WriteLine("==================================================");
 
                 Console.Write("Enter any character: ");
-                string? inputChar = Console.ReadLine();
+                string inputChar = Console.ReadLine();
 
                 if (string.IsNullOrEmpty(inputChar))
                 {
@@ -52,7 +52,7 @@ namespace ConsoleApp1
                 }
 
                 Console.Write("\nCheck another character? (y/n): ");
-                string? input = Console.ReadLine();
+                string input = Console.ReadLine();
                 repeat = !string.IsNullOrEmpty(input) ? char.ToLower(input[0]) : 'n';
 
             } while (repeat == 'y');

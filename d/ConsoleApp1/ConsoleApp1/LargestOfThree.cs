@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace ConsoleApp1
 {
@@ -58,7 +58,7 @@ namespace ConsoleApp1
                 }
 
                 Console.Write("\nCheck another set? (y/n): ");
-                string? input = Console.ReadLine();
+                string input = Console.ReadLine();
                 repeat = !string.IsNullOrEmpty(input) ? char.ToLower(input[0]) : 'n';
 
             } while (repeat == 'y');

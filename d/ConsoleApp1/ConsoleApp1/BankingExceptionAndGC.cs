@@ -84,7 +84,7 @@ namespace ConsoleApp1
             Console.WriteLine("   BANKING APPLICATION (EXCEPTION HANDLING & GARBAGE COLL.) ");
             Console.WriteLine("============================================================");
 
-            BankingApp.BankAccount? activeAccount = null;
+            BankingApp.BankAccount activeAccount = null;
             int choice = 0;
 
             do

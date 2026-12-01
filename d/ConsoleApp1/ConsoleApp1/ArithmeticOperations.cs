@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace ConsoleApp1
 {
@@ -86,7 +86,7 @@ namespace ConsoleApp1
                 }
 
                 Console.Write("\nDo you want to perform another arithmetic operation? (y/n): ");
-                string? input = Console.ReadLine();
+                string input = Console.ReadLine();
                 continueChoice = !string.IsNullOrEmpty(input) ? char.ToLower(input[0]) : 'n';
 
             } while (continueChoice == 'y');

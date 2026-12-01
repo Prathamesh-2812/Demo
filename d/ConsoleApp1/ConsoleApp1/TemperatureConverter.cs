@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace ConsoleApp1
 {
@@ -50,7 +50,7 @@ namespace ConsoleApp1
                 }
 
                 Console.Write("\nDo you want to convert another temperature? (y/n): ");
-                string? input = Console.ReadLine();
+                string input = Console.ReadLine();
                 repeat = !string.IsNullOrEmpty(input) ? char.ToLower(input[0]) : 'n';
 
             } while (repeat == 'y');

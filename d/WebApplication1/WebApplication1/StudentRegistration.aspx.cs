@@ -1,5 +1,6 @@
 using System;
 using System.Data;
+using System.Data.SqlClient;
 using System.Text;
 using System.Web.UI;
 
@@ -44,6 +45,22 @@ namespace WebApplication1
                 string email = txtEmail.Text.Trim();
                 string mobile = txtMobile.Text.Trim();
                 string status = "Verified & Registered";
+
+                int rollInt;
+                int ageInt;
+                int.TryParse(roll, out rollInt);
+                int.TryParse(age, out ageInt);
+
+                // Save to SQL Server if CollegeDB is available
+                DbHelper.TryExecuteNonQuery(
+                    "INSERT INTO StudentRegistrationTbl (StudentName, RollNo, Age, Email, Mobile, Status) VALUES (@name, @roll, @age, @email, @mobile, @status)",
+                    new SqlParameter("@name", name),
+                    new SqlParameter("@roll", rollInt),
+                    new SqlParameter("@age", ageInt),
+                    new SqlParameter("@email", email),
+                    new SqlParameter("@mobile", mobile),
+                    new SqlParameter("@status", status)
+                );
 
                 // Add to table
                 DataTable dt = RegisteredStudentsTable;

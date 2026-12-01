@@ -1,4 +1,5 @@
 using System;
+using System.Data.SqlClient;
 using System.Text;
 using System.Web.UI;
 
@@ -47,8 +48,19 @@ namespace WebApplication1
 
         protected void btnSendQuery_Click(object sender, EventArgs e)
         {
-            string id = Server.UrlEncode(txtProdId.Text.Trim());
-            string name = Server.UrlEncode(txtProdName.Text.Trim());
+            string rawId = txtProdId.Text.Trim();
+            string rawName = txtProdName.Text.Trim();
+            int count = ViewState["Counter"] != null ? (int)ViewState["Counter"] : 0;
+
+            DbHelper.TryExecuteNonQuery(
+                "INSERT INTO QueryStateLogsTbl (ItemID, ItemName, ViewStateCount) VALUES (@id, @name, @cnt)",
+                new SqlParameter("@id", rawId),
+                new SqlParameter("@name", rawName),
+                new SqlParameter("@cnt", count)
+            );
+
+            string id = Server.UrlEncode(rawId);
+            string name = Server.UrlEncode(rawName);
             string time = Server.UrlEncode(DateTime.Now.ToString("HH:mm:ss"));
 
             // Redirect with query string

@@ -1,4 +1,5 @@
 using System;
+using System.Data.SqlClient;
 using System.Text;
 using System.Web.UI;
 
@@ -29,6 +30,14 @@ namespace WebApplication1
             Session["Role"] = role;
             Session["LoginTime"] = DateTime.Now.ToString("dd-MM-yyyy hh:mm:ss tt");
             Session["SessionID"] = Session.SessionID;
+
+            DbHelper.TryExecuteNonQuery(
+                "INSERT INTO UserSessionsTbl (Username, UserRole, SessionID, LoginTime) VALUES (@user, @role, @sid, @ltime)",
+                new SqlParameter("@user", username),
+                new SqlParameter("@role", role),
+                new SqlParameter("@sid", Session.SessionID),
+                new SqlParameter("@ltime", Session["LoginTime"].ToString())
+            );
 
             DisplaySessionInfo();
         }

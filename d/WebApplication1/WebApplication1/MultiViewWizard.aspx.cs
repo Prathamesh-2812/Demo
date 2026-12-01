@@ -1,4 +1,5 @@
 using System;
+using System.Data.SqlClient;
 using System.Text;
 using System.Web.UI;
 
@@ -44,6 +45,16 @@ namespace WebApplication1
 
         protected void btnSubmitWizard_Click(object sender, EventArgs e)
         {
+            DbHelper.TryExecuteNonQuery(
+                "INSERT INTO MultiViewRegistrationsTbl (CandidateName, Gender, Email, College, Degree, Percentage) VALUES (@name, @gender, @email, @college, @deg, @pct)",
+                new SqlParameter("@name", txtName.Text.Trim()),
+                new SqlParameter("@gender", rblGender.SelectedValue),
+                new SqlParameter("@email", txtEmail.Text.Trim()),
+                new SqlParameter("@college", txtCollege.Text.Trim()),
+                new SqlParameter("@deg", ddlDegree.SelectedItem.Text),
+                new SqlParameter("@pct", txtPercentage.Text.Trim())
+            );
+
             // Display below the form
             StringBuilder sb = new StringBuilder();
             sb.Append("<table style='width:100%; border-collapse: collapse; font-size: 14px;'>");

@@ -14,23 +14,25 @@ namespace WebApplication1
             {
                 if (ViewState["StudentList"] == null)
                 {
-                    DataTable dt = new DataTable();
-                    dt.Columns.Add("RollNo", typeof(int));
-                    dt.Columns.Add("Name", typeof(string));
-                    dt.Columns.Add("Course", typeof(string));
-                    dt.Columns.Add("Marks", typeof(double));
-                    dt.Columns.Add("Grade", typeof(string));
+                    DataTable dt = DbHelper.TryGetDataTable("SELECT RollNo, StudentName AS Name, Course, Marks, Grade FROM Students ORDER BY StudentID ASC");
+                    if (dt == null || dt.Rows.Count == 0)
+                    {
+                        dt = new DataTable();
+                        dt.Columns.Add("RollNo", typeof(int));
+                        dt.Columns.Add("Name", typeof(string));
+                        dt.Columns.Add("Course", typeof(string));
+                        dt.Columns.Add("Marks", typeof(double));
+                        dt.Columns.Add("Grade", typeof(string));
 
-                    // Sample Records
-                    dt.Rows.Add(101, "Sachin Tendulkar", "Computer Engineering", 92.5, "A+");
-                    dt.Rows.Add(102, "Rohit Sharma", "Information Technology", 85.0, "A");
-                    dt.Rows.Add(103, "Virat Kohli", "Computer Engineering", 88.0, "A");
-                    dt.Rows.Add(104, "MS Dhoni", "Mechanical Engineering", 95.0, "O");
-                    dt.Rows.Add(105, "Hardik Pandya", "Electronics", 76.5, "B+");
-                    dt.Rows.Add(106, "Jasprit Bumrah", "Information Technology", 89.0, "A");
-                    dt.Rows.Add(107, "Ravindra Jadeja", "Civil Engineering", 81.0, "A");
-                    dt.Rows.Add(108, "Shubman Gill", "Computer Engineering", 87.5, "A");
-
+                        dt.Rows.Add(101, "Sachin Tendulkar", "Computer Engineering", 92.5, "A+");
+                        dt.Rows.Add(102, "Rohit Sharma", "Information Technology", 85.0, "A");
+                        dt.Rows.Add(103, "Virat Kohli", "Computer Engineering", 88.0, "A");
+                        dt.Rows.Add(104, "MS Dhoni", "Mechanical Engineering", 95.0, "O");
+                        dt.Rows.Add(105, "Hardik Pandya", "Electronics", 76.5, "B+");
+                        dt.Rows.Add(106, "Jasprit Bumrah", "Information Technology", 89.0, "A");
+                        dt.Rows.Add(107, "Ravindra Jadeja", "Civil Engineering", 81.0, "A");
+                        dt.Rows.Add(108, "Shubman Gill", "Computer Engineering", 87.5, "A");
+                    }
                     ViewState["StudentList"] = dt;
                 }
                 return (DataTable)ViewState["StudentList"];

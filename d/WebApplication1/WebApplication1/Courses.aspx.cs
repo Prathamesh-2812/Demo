@@ -1,5 +1,6 @@
 using System;
 using System.Data;
+using System.Data.SqlClient;
 using System.Text;
 
 namespace WebApplication1
@@ -43,6 +44,14 @@ namespace WebApplication1
             // Modify Master Page control
             Master.PortalBannerText = "Enrolled: " + student + " in " + code;
             Master.ActiveSectionText = "Courses (Enrolled)";
+
+            DbHelper.TryExecuteNonQuery(
+                "INSERT INTO PortalCoursesTbl (StudentName, CourseCode, CourseTitle, Credits) VALUES (@student, @code, @title, @credits)",
+                new SqlParameter("@student", student),
+                new SqlParameter("@code", code),
+                new SqlParameter("@title", courseName),
+                new SqlParameter("@credits", credits)
+            );
 
             DataTable dt = EnrolledTable;
             dt.Rows.Add(student, code, courseName, credits);

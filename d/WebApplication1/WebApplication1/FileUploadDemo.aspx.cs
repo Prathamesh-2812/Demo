@@ -1,4 +1,5 @@
 using System;
+using System.Data.SqlClient;
 using System.IO;
 using System.Text;
 using System.Web.UI;
@@ -48,6 +49,14 @@ namespace WebApplication1
 
                     string savedPath = Path.Combine(folderPath, fileName);
                     fileUploader.SaveAs(savedPath);
+
+                    DbHelper.TryExecuteNonQuery(
+                        "INSERT INTO UploadedFilesTbl (Title, FileName, FileSizeKB, ContentType) VALUES (@title, @fname, @size, @ctype)",
+                        new SqlParameter("@title", txtFileTitle.Text.Trim()),
+                        new SqlParameter("@fname", fileName),
+                        new SqlParameter("@size", Math.Round(fileSize / 1024.0, 2)),
+                        new SqlParameter("@ctype", fileUploader.PostedFile.ContentType)
+                    );
 
                     // 4. Format and Display Output
                     StringBuilder sb = new StringBuilder();

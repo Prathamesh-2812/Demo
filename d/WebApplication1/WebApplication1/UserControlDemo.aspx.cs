@@ -1,4 +1,5 @@
 using System;
+using System.Data.SqlClient;
 using System.Text;
 using System.Web.UI;
 
@@ -16,6 +17,12 @@ namespace WebApplication1
         {
             string username = ctlLogin.Username;
             string passwordMasked = new string('*', ctlLogin.Password.Length);
+
+            DbHelper.TryExecuteNonQuery(
+                "INSERT INTO UserControlLoginsTbl (Username, PasswordLength) VALUES (@user, @len)",
+                new SqlParameter("@user", username),
+                new SqlParameter("@len", ctlLogin.Password.Length)
+            );
 
             StringBuilder sb = new StringBuilder();
             sb.Append("<table style='width:100%; border-collapse: collapse; font-size: 14px;'>");

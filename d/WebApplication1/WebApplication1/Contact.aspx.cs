@@ -1,5 +1,6 @@
 using System;
 using System.Data;
+using System.Data.SqlClient;
 using System.Text;
 
 namespace WebApplication1
@@ -41,6 +42,13 @@ namespace WebApplication1
             // Modify Master Page control
             Master.PortalBannerText = "Inquiry Received from " + name;
             Master.ActiveSectionText = "Contact (Submitted)";
+
+            DbHelper.TryExecuteNonQuery(
+                "INSERT INTO PortalContactsTbl (SenderName, Email, Message) VALUES (@name, @email, @msg)",
+                new SqlParameter("@name", name),
+                new SqlParameter("@email", email),
+                new SqlParameter("@msg", msg)
+            );
 
             DataTable dt = InquiryTable;
             dt.Rows.Add(name, email, msg, DateTime.Now.ToString("hh:mm:ss tt"));

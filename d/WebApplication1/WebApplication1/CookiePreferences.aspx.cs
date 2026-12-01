@@ -1,4 +1,5 @@
 using System;
+using System.Data.SqlClient;
 using System.Text;
 using System.Web;
 using System.Web.UI;
@@ -34,6 +35,13 @@ namespace WebApplication1
             }
 
             Response.Cookies.Add(userCookie);
+
+            DbHelper.TryExecuteNonQuery(
+                "INSERT INTO CookiePreferencesTbl (UserName, ThemeColor, ExpiryDays) VALUES (@user, @color, @days)",
+                new SqlParameter("@user", userName),
+                new SqlParameter("@color", selectedColor),
+                new SqlParameter("@days", expiryDays)
+            );
 
             // Apply selected color
             pageBody.Attributes["style"] = "background-color: " + selectedColor + ";";

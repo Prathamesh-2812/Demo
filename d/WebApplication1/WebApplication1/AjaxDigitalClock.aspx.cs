@@ -1,4 +1,5 @@
 using System;
+using System.Data.SqlClient;
 using System.Text;
 using System.Web.UI;
 
@@ -66,6 +67,12 @@ namespace WebApplication1
             }
 
             DateTime now = DateTime.Now;
+
+            DbHelper.TryExecuteNonQuery(
+                "INSERT INTO AjaxClockLogsTbl (Note, Timezone) VALUES (@note, @tz)",
+                new SqlParameter("@note", note),
+                new SqlParameter("@tz", ddlTimezone.SelectedItem.Text)
+            );
 
             StringBuilder sb = new StringBuilder();
             sb.Append("<table style='width:100%; border-collapse: collapse; font-size: 14px;'>");

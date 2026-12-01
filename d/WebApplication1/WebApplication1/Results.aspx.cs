@@ -29,16 +29,20 @@ namespace WebApplication1
 
         private void BindResults(string rollFilter)
         {
-            DataTable dt = new DataTable();
-            dt.Columns.Add("RollNo", typeof(string));
-            dt.Columns.Add("Name", typeof(string));
-            dt.Columns.Add("Subject", typeof(string));
-            dt.Columns.Add("Marks", typeof(int));
-            dt.Columns.Add("Grade", typeof(string));
+            DataTable dt = DbHelper.TryGetDataTable("SELECT RollNo, StudentName AS Name, Subject, Marks, Grade FROM PortalResultsTbl ORDER BY ResultID ASC");
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                dt = new DataTable();
+                dt.Columns.Add("RollNo", typeof(string));
+                dt.Columns.Add("Name", typeof(string));
+                dt.Columns.Add("Subject", typeof(string));
+                dt.Columns.Add("Marks", typeof(int));
+                dt.Columns.Add("Grade", typeof(string));
 
-            dt.Rows.Add("101", "Sachin Tendulkar", "ASP.NET Web Forms", 92, "A+");
-            dt.Rows.Add("102", "Rohit Sharma", "ASP.NET Web Forms", 85, "A");
-            dt.Rows.Add("103", "Pooja Patil", "ASP.NET Web Forms", 88, "A");
+                dt.Rows.Add("101", "Sachin Tendulkar", "ASP.NET Web Forms", 92, "A+");
+                dt.Rows.Add("102", "Rohit Sharma", "ASP.NET Web Forms", 85, "A");
+                dt.Rows.Add("103", "Pooja Patil", "ASP.NET Web Forms", 88, "A");
+            }
 
             DataView dv = dt.DefaultView;
             if (!string.IsNullOrEmpty(rollFilter))

@@ -1,5 +1,6 @@
 using System;
 using System.Data;
+using System.Data.SqlClient;
 using System.Text;
 using System.Web.UI.WebControls;
 
@@ -48,6 +49,14 @@ namespace WebApplication1
             {
                 sectionLabel.Text = "Student Profile Updated";
             }
+
+            DbHelper.TryExecuteNonQuery(
+                "INSERT INTO PortalProfilesTbl (RollNo, StudentName, Department, AcademicYear) VALUES (@roll, @name, @dept, @yr)",
+                new SqlParameter("@roll", roll),
+                new SqlParameter("@name", name),
+                new SqlParameter("@dept", dept),
+                new SqlParameter("@yr", year)
+            );
 
             DataTable dt = ProfileTable;
             dt.Rows.Add(roll, name, dept, year);

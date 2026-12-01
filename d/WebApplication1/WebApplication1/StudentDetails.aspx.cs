@@ -1,5 +1,6 @@
 using System;
 using System.Data;
+using System.Data.SqlClient;
 using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -86,6 +87,18 @@ namespace WebApplication1
             string rollNo = string.IsNullOrEmpty(txtRollNo.Text.Trim()) ? "N/A" : txtRollNo.Text.Trim();
             string name = string.IsNullOrEmpty(txtName.Text.Trim()) ? "N/A" : txtName.Text.Trim();
             string address = string.IsNullOrEmpty(txtAddress.Text.Trim()) ? "N/A" : txtAddress.Text.Trim();
+
+            // Save to SQL Server if CollegeDB is available
+            DbHelper.TryExecuteNonQuery(
+                "INSERT INTO StudentDetailsTbl (RollNo, StudentName, Gender, Course, Hobbies, Skills, Address) VALUES (@roll, @name, @gender, @course, @hobbies, @skills, @addr)",
+                new SqlParameter("@roll", rollNo),
+                new SqlParameter("@name", name),
+                new SqlParameter("@gender", gender),
+                new SqlParameter("@course", selectedCourse),
+                new SqlParameter("@hobbies", selectedHobbies),
+                new SqlParameter("@skills", selectedSkills),
+                new SqlParameter("@addr", address)
+            );
 
             // Add the new student record to the table
             DataTable dt = StudentsRecordsTable;

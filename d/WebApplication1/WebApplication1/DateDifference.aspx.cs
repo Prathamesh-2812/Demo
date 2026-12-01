@@ -1,4 +1,5 @@
 using System;
+using System.Data.SqlClient;
 using System.Text;
 using System.Web.UI;
 
@@ -22,6 +23,13 @@ namespace WebApplication1
 
             TimeSpan diff = toDate.Subtract(fromDate);
             int totalDays = Math.Abs((int)diff.TotalDays);
+
+            DbHelper.TryExecuteNonQuery(
+                "INSERT INTO DateCalculationsTbl (FromDate, ToDate, TotalDays) VALUES (@from, @to, @days)",
+                new SqlParameter("@from", fromDate.ToString("yyyy-MM-dd")),
+                new SqlParameter("@to", toDate.ToString("yyyy-MM-dd")),
+                new SqlParameter("@days", totalDays)
+            );
 
             StringBuilder html = new StringBuilder();
             html.Append("<table style='width:100%; border-collapse: collapse; font-size: 14px;'>");

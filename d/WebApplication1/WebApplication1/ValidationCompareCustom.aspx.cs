@@ -1,4 +1,5 @@
 using System;
+using System.Data.SqlClient;
 using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -29,6 +30,16 @@ namespace WebApplication1
         {
             if (Page.IsValid)
             {
+                int pinVal;
+                int.TryParse(txtSecurityPin.Text.Trim(), out pinVal);
+
+                DbHelper.TryExecuteNonQuery(
+                    "INSERT INTO ValidatedUsersTbl (Username, SecurityPin, Status) VALUES (@user, @pin, @status)",
+                    new SqlParameter("@user", txtUserId.Text.Trim()),
+                    new SqlParameter("@pin", pinVal),
+                    new SqlParameter("@status", "Validated")
+                );
+
                 StringBuilder sb = new StringBuilder();
                 sb.Append("<table style='width:100%; border-collapse: collapse; font-size: 14px;'>");
                 sb.AppendFormat("<tr style='border-bottom:1px solid #f5b7b1; padding: 6px 0;'><td style='font-weight:bold; width:35%;'>Username / User ID:</td><td>{0}</td></tr>", Server.HtmlEncode(txtUserId.Text));

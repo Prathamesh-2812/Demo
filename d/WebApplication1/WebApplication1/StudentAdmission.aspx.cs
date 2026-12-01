@@ -1,5 +1,6 @@
 using System;
 using System.Data;
+using System.Data.SqlClient;
 using System.Text;
 using System.Web.UI;
 
@@ -38,6 +39,20 @@ namespace WebApplication1
         {
             if (Page.IsValid)
             {
+                int ageVal;
+                int.TryParse(txtAge.Text.Trim(), out ageVal);
+
+                // Save to SQL Server if CollegeDB is available
+                DbHelper.TryExecuteNonQuery(
+                    "INSERT INTO StudentAdmissionsTbl (StudentName, Age, Email, Course, Marks, Status) VALUES (@name, @age, @email, @course, @marks, @status)",
+                    new SqlParameter("@name", txtName.Text.Trim()),
+                    new SqlParameter("@age", ageVal),
+                    new SqlParameter("@email", txtEmail.Text.Trim()),
+                    new SqlParameter("@course", ddlCourse.SelectedValue),
+                    new SqlParameter("@marks", txtMarks.Text.Trim() + "%"),
+                    new SqlParameter("@status", "Admitted")
+                );
+
                 DataTable dt = AdmissionTable;
                 dt.Rows.Add(
                     txtName.Text.Trim(),

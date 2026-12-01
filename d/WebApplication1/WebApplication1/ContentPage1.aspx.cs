@@ -1,4 +1,5 @@
 using System;
+using System.Data.SqlClient;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -21,6 +22,12 @@ namespace WebApplication1
 
             Master.MasterHeaderText = newMsg;
 
+            DbHelper.TryExecuteNonQuery(
+                "INSERT INTO MasterPageLogsTbl (PageName, BannerText) VALUES (@page, @text)",
+                new SqlParameter("@page", "ContentPage1 (MasterType)"),
+                new SqlParameter("@text", newMsg)
+            );
+
             lblConfirmation.Text = "<strong>Success (Method 1):</strong> Master Page header label updated using <code>Master.MasterHeaderText</code> to: <span style='color:#2b6cb0; font-weight:bold;'>" + Server.HtmlEncode(newMsg) + "</span>";
             pnlConfirmation.Visible = true;
         }
@@ -38,6 +45,11 @@ namespace WebApplication1
             if (masterLabel != null)
             {
                 masterLabel.Text = newMsg;
+                DbHelper.TryExecuteNonQuery(
+                    "INSERT INTO MasterPageLogsTbl (PageName, BannerText) VALUES (@page, @text)",
+                    new SqlParameter("@page", "ContentPage1 (FindControl)"),
+                    new SqlParameter("@text", newMsg)
+                );
                 lblConfirmation.Text = "<strong>Success (Method 2):</strong> Master Page header label updated using <code>Master.FindControl(\"lblMasterHeaderInfo\")</code> to: <span style='color:#805ad5; font-weight:bold;'>" + Server.HtmlEncode(newMsg) + "</span>";
                 pnlConfirmation.Visible = true;
             }

@@ -84,6 +84,12 @@
     <Content Include="LoginControl.ascx" />
     <Content Include="UserControlDemo.aspx" />
     <Content Include="AjaxDigitalClock.aspx" />
+    <Content Include="StudentAdmission.aspx" />
+    <Content Include="CollegePortal.Master" />
+    <Content Include="StudentProfile.aspx" />
+    <Content Include="Courses.aspx" />
+    <Content Include="Results.aspx" />
+    <Content Include="Contact.aspx" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -219,6 +225,48 @@
     </Compile>
     <Compile Include="AjaxDigitalClock.aspx.designer.cs">
       <DependentUpon>AjaxDigitalClock.aspx.cs</DependentUpon>
+    </Compile>
+    <Compile Include="StudentAdmission.aspx.cs">
+      <DependentUpon>StudentAdmission.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StudentAdmission.aspx.designer.cs">
+      <DependentUpon>StudentAdmission.aspx.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CollegePortal.Master.cs">
+      <DependentUpon>CollegePortal.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CollegePortal.Master.designer.cs">
+      <DependentUpon>CollegePortal.Master.cs</DependentUpon>
+    </Compile>
+    <Compile Include="StudentProfile.aspx.cs">
+      <DependentUpon>StudentProfile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StudentProfile.aspx.designer.cs">
+      <DependentUpon>StudentProfile.aspx.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Courses.aspx.cs">
+      <DependentUpon>Courses.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Courses.aspx.designer.cs">
+      <DependentUpon>Courses.aspx.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Results.aspx.cs">
+      <DependentUpon>Results.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Results.aspx.designer.cs">
+      <DependentUpon>Results.aspx.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Contact.aspx.cs">
+      <DependentUpon>Contact.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Contact.aspx.designer.cs">
+      <DependentUpon>Contact.aspx.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <PropertyGroup>

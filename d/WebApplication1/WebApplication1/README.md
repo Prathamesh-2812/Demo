@@ -1,6 +1,6 @@
-# ASP.NET Web Forms Practical Examination Solutions (All 15 Questions)
+# ASP.NET Web Forms Practical Examination Solutions (All 17 Questions)
 
-This repository contains **15 standalone, fully functional ASP.NET Web Forms applications** tailored for university practical examinations. Each form accepts user inputs and **displays the submitted data immediately below the form on the same page** in a clean, formatted card/table.
+This repository contains **17 standalone, fully functional ASP.NET Web Forms applications** tailored for university practical examinations. Each form accepts user inputs and **displays the submitted data immediately below the form on the same page** in a clean, formatted card/table.
 
 ---
 
@@ -23,6 +23,8 @@ This repository contains **15 standalone, fully functional ASP.NET Web Forms app
 | **13** | GridView Paging & Search | `GridViewPagingSearch.aspx` | `GridViewPagingSearch.aspx.cs` | Filtered records counter, paginated GridView, & selected student details card |
 | **14** | Web User Control (.ascx) | `UserControlDemo.aspx`<br/>*(Control: `LoginControl.ascx`)* | `UserControlDemo.aspx.cs`<br/>`LoginControl.ascx.cs` | User Control extracted properties (Username, masked Password, event timestamp) |
 | **15** | AJAX Extensions & Timer | `AjaxDigitalClock.aspx` | `AjaxDigitalClock.aspx.cs` | Live digital clock (updating every second), timezone info, & logged timestamps |
+| **16** | Student Admission Form (All Validators) | `StudentAdmission.aspx` | `StudentAdmission.aspx.cs` | Validated Admission table (Name, Age, Email, Password/Compare, Course, Marks) |
+| **17** | College Portal (Master & 4 Content Pages) | `CollegePortal.Master`<br/>`StudentProfile.aspx`<br/>`Courses.aspx`<br/>`Results.aspx`<br/>`Contact.aspx` | `CollegePortal.Master.cs`<br/>`StudentProfile.aspx.cs`<br/>`Courses.aspx.cs`<br/>`Results.aspx.cs`<br/>`Contact.aspx.cs` | Common Header, Nav, Footer; Content pages modify Master Page controls & show data tables |
 
 ---
 
@@ -168,6 +170,8 @@ Type the file name at the end of your IIS Express URL:
 - `https://localhost:44322/GridViewPagingSearch.aspx`
 - `https://localhost:44322/UserControlDemo.aspx`
 - `https://localhost:44322/AjaxDigitalClock.aspx`
+- `https://localhost:44322/StudentAdmission.aspx`
+- `https://localhost:44322/StudentProfile.aspx` (`Courses.aspx`, `Results.aspx`, `Contact.aspx`)
 
 ---
 

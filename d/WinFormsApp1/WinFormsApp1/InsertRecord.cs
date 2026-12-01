@@ -89,7 +89,7 @@ namespace WinFormsApp1
             txtMarks.Clear();
             txtRollNo.Focus();
         }
-    
+
         private void LoadGrid()
         {
             try
@@ -105,6 +105,11 @@ namespace WinFormsApp1
             }
             catch { }
         }
-}
+
+        private void InsertRecord_Load(object sender, EventArgs e)
+        {
+
+        }
+    }
 }
 

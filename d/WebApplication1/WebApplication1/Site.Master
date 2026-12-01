@@ -131,7 +131,7 @@
 
         <!-- 4. FOOTER -->
         <footer class="site-footer">
-            <p style="margin: 0;">&copy; <%: DateTime.Now.Year %> ASP.NET Web Forms. Master Page, Navigation &amp; Content Pages Demo.</p>
+            <p style="margin: 0;">&copy; <%= DateTime.Now.Year %> ASP.NET Web Forms. Master Page, Navigation &amp; Content Pages Demo.</p>
         </footer>
     </form>
 </body>

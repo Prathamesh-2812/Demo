@@ -1,0 +1,150 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="CollegePortal.master.cs" Inherits="WebApplication1.CollegePortalMaster" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>College Portal - Master Page</title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <style type="text/css">
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #eef2f5;
+            color: #2c3e50;
+        }
+        .portal-header {
+            background: linear-gradient(135deg, #1a365d, #2b6cb0);
+            color: #ffffff;
+            padding: 20px 35px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+        .portal-header h1 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+        }
+        .master-status-bar {
+            background-color: rgba(255, 255, 255, 0.16);
+            border-left: 4px solid #f6ad55;
+            padding: 8px 14px;
+            border-radius: 4px;
+            display: inline-block;
+            font-size: 14px;
+        }
+        .master-tag {
+            background-color: #f6ad55;
+            color: #7b341e;
+            font-weight: 700;
+            font-size: 11px;
+            padding: 2px 7px;
+            border-radius: 3px;
+            margin-right: 8px;
+            text-transform: uppercase;
+        }
+        .portal-nav {
+            background-color: #2d3748;
+            padding: 0 35px;
+        }
+        .portal-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .portal-nav li a {
+            display: block;
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 13px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+        }
+        .portal-nav li a:hover {
+            background-color: #1a202c;
+            color: #63b3ed;
+            border-bottom: 3px solid #63b3ed;
+        }
+        .portal-main {
+            max-width: 900px;
+            margin: 28px auto;
+            background-color: #ffffff;
+            padding: 28px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            min-height: 400px;
+        }
+        .portal-footer {
+            background-color: #1a202c;
+            color: #a0aec0;
+            text-align: center;
+            padding: 16px 20px;
+            font-size: 13px;
+            border-top: 3px solid #3182ce;
+            margin-top: 40px;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 14px;
+            font-size: 13.5px;
+            background-color: #ffffff;
+        }
+        .data-table th {
+            background-color: #2b6cb0;
+            color: #ffffff;
+            padding: 9px 10px;
+            border: 1px solid #2c5282;
+            text-align: left;
+        }
+        .data-table td {
+            padding: 8px 10px;
+            border: 1px solid #cbd5e0;
+        }
+        .data-table tr:nth-child(even) {
+            background-color: #f7fafc;
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- Common Header -->
+        <header class="portal-header">
+            <h1>College Student Portal</h1>
+            <div class="master-status-bar">
+                <span class="master-tag">Master Control</span>
+                <asp:Label ID="lblPortalBanner" runat="server" Font-Bold="true" Text="Welcome to the College Portal"></asp:Label>
+                &nbsp;|&nbsp;
+                <span>Section: </span>
+                <asp:Label ID="lblActiveSection" runat="server" Font-Bold="true" Text="Home"></asp:Label>
+            </div>
+        </header>
+
+        <!-- Common Navigation Menu -->
+        <nav class="portal-nav">
+            <ul>
+                <li><a href="StudentProfile.aspx">Student Profile</a></li>
+                <li><a href="Courses.aspx">Courses</a></li>
+                <li><a href="Results.aspx">Results</a></li>
+                <li><a href="Contact.aspx">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Content Area -->
+        <div class="portal-main">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+        <!-- Common Footer -->
+        <footer class="portal-footer">
+            <asp:Label ID="lblFooterNote" runat="server" Text="&copy; 2026 College Portal | ASP.NET Master Page &amp; Content Pages"></asp:Label>
+        </footer>
+    </form>
+</body>
+</html>

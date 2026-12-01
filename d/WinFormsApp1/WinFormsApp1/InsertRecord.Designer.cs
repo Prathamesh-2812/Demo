@@ -32,113 +32,172 @@ namespace WinFormsApp1
 
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-
-            this.Text = "Q5: Accept Details & Insert using ExecuteNonQuery()";
-            this.Size = new System.Drawing.Size(680, 610);
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-
-            // Title
-            this.lblTitle = new System.Windows.Forms.Label();
-            this.lblTitle.Text = "Q5: Connect & Insert Student Record (ExecuteNonQuery)";
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.lblTitle.ForeColor = System.Drawing.Color.DarkSlateBlue;
-            this.lblTitle.Location = new System.Drawing.Point(20, 25);
-            this.lblTitle.Size = new System.Drawing.Size(590, 25);
-
-            // Inputs
-            this.lblRollNo = new System.Windows.Forms.Label();
-            this.lblRollNo.Text = "Roll Number:";
-            this.lblRollNo.Location = new System.Drawing.Point(50, 70);
-            this.lblRollNo.Size = new System.Drawing.Size(120, 22);
-
-            this.txtRollNo = new System.Windows.Forms.TextBox();
-            this.txtRollNo.Location = new System.Drawing.Point(180, 68);
-            this.txtRollNo.Size = new System.Drawing.Size(250, 24);
-
-            this.lblName = new System.Windows.Forms.Label();
-            this.lblName.Text = "Student Name:";
-            this.lblName.Location = new System.Drawing.Point(50, 110);
-            this.lblName.Size = new System.Drawing.Size(120, 22);
-
-            this.txtName = new System.Windows.Forms.TextBox();
-            this.txtName.Location = new System.Drawing.Point(180, 108);
-            this.txtName.Size = new System.Drawing.Size(250, 24);
-
-            this.lblClass = new System.Windows.Forms.Label();
-            this.lblClass.Text = "Class / Course:";
-            this.lblClass.Location = new System.Drawing.Point(50, 150);
-            this.lblClass.Size = new System.Drawing.Size(120, 22);
-
-            this.txtClass = new System.Windows.Forms.TextBox();
-            this.txtClass.Location = new System.Drawing.Point(180, 148);
-            this.txtClass.Size = new System.Drawing.Size(250, 24);
-
-            this.lblMarks = new System.Windows.Forms.Label();
-            this.lblMarks.Text = "Marks (%):";
-            this.lblMarks.Location = new System.Drawing.Point(50, 190);
-            this.lblMarks.Size = new System.Drawing.Size(120, 22);
-
-            this.txtMarks = new System.Windows.Forms.TextBox();
-            this.txtMarks.Location = new System.Drawing.Point(180, 188);
-            this.txtMarks.Size = new System.Drawing.Size(250, 24);
-
-            // Buttons
-            this.btnInsert = new System.Windows.Forms.Button();
-            this.btnInsert.Text = "ExecuteNonQuery() -> Insert";
-            this.btnInsert.Location = new System.Drawing.Point(180, 235);
-            this.btnInsert.Size = new System.Drawing.Size(250, 38);
-            this.btnInsert.BackColor = System.Drawing.Color.DarkGreen;
-            this.btnInsert.ForeColor = System.Drawing.Color.White;
-            this.btnInsert.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnInsert.Click += new System.EventHandler(this.btnInsert_Click);
-
-            this.btnClear = new System.Windows.Forms.Button();
-            this.btnClear.Text = "Clear";
-            this.btnClear.Location = new System.Drawing.Point(440, 235);
-            this.btnClear.Size = new System.Drawing.Size(80, 38);
-            this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
-
-            // Status
-            this.lblStatus = new System.Windows.Forms.Label();
-            this.lblStatus.Location = new System.Drawing.Point(50, 295);
-            this.lblStatus.Size = new System.Drawing.Size(540, 45);
-            this.lblStatus.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            // Grid Title
-            this.lblGridTitle = new System.Windows.Forms.Label();
-            this.lblGridTitle.Text = "Live Database Records (Reflects Inserted Records Immediately):";
-            this.lblGridTitle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.lblGridTitle.ForeColor = System.Drawing.Color.DarkSlateBlue;
-            this.lblGridTitle.Location = new System.Drawing.Point(40, 350);
-            this.lblGridTitle.Size = new System.Drawing.Size(600, 22);
-
-            // DataGridView
-            this.dgvStudents = new System.Windows.Forms.DataGridView();
-            this.dgvStudents.Location = new System.Drawing.Point(40, 375);
-            this.dgvStudents.Size = new System.Drawing.Size(600, 175);
-            this.dgvStudents.ReadOnly = true;
-            this.dgvStudents.BackgroundColor = System.Drawing.Color.White;
-            this.dgvStudents.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvStudents.RowHeadersVisible = false;
-            this.dgvStudents.AllowUserToAddRows = false;
-
-
-            this.Controls.Add(this.lblTitle);
-            this.Controls.Add(this.lblRollNo);
-            this.Controls.Add(this.txtRollNo);
-            this.Controls.Add(this.lblName);
-            this.Controls.Add(this.txtName);
-            this.Controls.Add(this.lblClass);
-            this.Controls.Add(this.txtClass);
-            this.Controls.Add(this.lblMarks);
-            this.Controls.Add(this.txtMarks);
-            this.Controls.Add(this.btnInsert);
-            this.Controls.Add(this.btnClear);
-            this.Controls.Add(this.lblStatus);
-
-            this.Controls.Add(this.lblGridTitle);
-            this.Controls.Add(this.dgvStudents);
+            lblTitle = new Label();
+            lblRollNo = new Label();
+            txtRollNo = new TextBox();
+            lblName = new Label();
+            txtName = new TextBox();
+            lblClass = new Label();
+            txtClass = new TextBox();
+            lblMarks = new Label();
+            txtMarks = new TextBox();
+            btnInsert = new Button();
+            btnClear = new Button();
+            lblStatus = new Label();
+            lblGridTitle = new Label();
+            dgvStudents = new DataGridView();
+            ((System.ComponentModel.ISupportInitialize)dgvStudents).BeginInit();
+            SuspendLayout();
+            // 
+            // lblTitle
+            // 
+            lblTitle.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblTitle.ForeColor = Color.DarkSlateBlue;
+            lblTitle.Location = new Point(20, 25);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(590, 25);
+            lblTitle.TabIndex = 0;
+            lblTitle.Text = "Q5: Connect & Insert Student Record (ExecuteNonQuery)";
+            // 
+            // lblRollNo
+            // 
+            lblRollNo.Location = new Point(50, 70);
+            lblRollNo.Name = "lblRollNo";
+            lblRollNo.Size = new Size(120, 22);
+            lblRollNo.TabIndex = 1;
+            lblRollNo.Text = "Roll Number:";
+            // 
+            // txtRollNo
+            // 
+            txtRollNo.Location = new Point(180, 68);
+            txtRollNo.Name = "txtRollNo";
+            txtRollNo.Size = new Size(250, 29);
+            txtRollNo.TabIndex = 2;
+            // 
+            // lblName
+            // 
+            lblName.Location = new Point(50, 110);
+            lblName.Name = "lblName";
+            lblName.Size = new Size(120, 22);
+            lblName.TabIndex = 3;
+            lblName.Text = "Student Name:";
+            // 
+            // txtName
+            // 
+            txtName.Location = new Point(180, 108);
+            txtName.Name = "txtName";
+            txtName.Size = new Size(250, 29);
+            txtName.TabIndex = 4;
+            // 
+            // lblClass
+            // 
+            lblClass.Location = new Point(50, 150);
+            lblClass.Name = "lblClass";
+            lblClass.Size = new Size(120, 22);
+            lblClass.TabIndex = 5;
+            lblClass.Text = "Class / Course:";
+            // 
+            // txtClass
+            // 
+            txtClass.Location = new Point(180, 148);
+            txtClass.Name = "txtClass";
+            txtClass.Size = new Size(250, 29);
+            txtClass.TabIndex = 6;
+            // 
+            // lblMarks
+            // 
+            lblMarks.Location = new Point(50, 190);
+            lblMarks.Name = "lblMarks";
+            lblMarks.Size = new Size(120, 22);
+            lblMarks.TabIndex = 7;
+            lblMarks.Text = "Marks (%):";
+            // 
+            // txtMarks
+            // 
+            txtMarks.Location = new Point(180, 188);
+            txtMarks.Name = "txtMarks";
+            txtMarks.Size = new Size(250, 29);
+            txtMarks.TabIndex = 8;
+            // 
+            // btnInsert
+            // 
+            btnInsert.BackColor = Color.DarkGreen;
+            btnInsert.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnInsert.ForeColor = Color.White;
+            btnInsert.Location = new Point(180, 235);
+            btnInsert.Name = "btnInsert";
+            btnInsert.Size = new Size(250, 38);
+            btnInsert.TabIndex = 9;
+            btnInsert.Text = "ExecuteNonQuery() -> Insert";
+            btnInsert.UseVisualStyleBackColor = false;
+            btnInsert.Click += btnInsert_Click;
+            // 
+            // btnClear
+            // 
+            btnClear.Location = new Point(440, 235);
+            btnClear.Name = "btnClear";
+            btnClear.Size = new Size(80, 38);
+            btnClear.TabIndex = 10;
+            btnClear.Text = "Clear";
+            btnClear.Click += btnClear_Click;
+            // 
+            // lblStatus
+            // 
+            lblStatus.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblStatus.Location = new Point(50, 295);
+            lblStatus.Name = "lblStatus";
+            lblStatus.Size = new Size(540, 45);
+            lblStatus.TabIndex = 11;
+            // 
+            // lblGridTitle
+            // 
+            lblGridTitle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblGridTitle.ForeColor = Color.DarkSlateBlue;
+            lblGridTitle.Location = new Point(40, 350);
+            lblGridTitle.Name = "lblGridTitle";
+            lblGridTitle.Size = new Size(600, 22);
+            lblGridTitle.TabIndex = 12;
+            lblGridTitle.Text = "Live Database Records (Reflects Inserted Records Immediately):";
+            // 
+            // dgvStudents
+            // 
+            dgvStudents.AllowUserToAddRows = false;
+            dgvStudents.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvStudents.BackgroundColor = Color.White;
+            dgvStudents.ColumnHeadersHeight = 29;
+            dgvStudents.Location = new Point(40, 375);
+            dgvStudents.Name = "dgvStudents";
+            dgvStudents.ReadOnly = true;
+            dgvStudents.RowHeadersVisible = false;
+            dgvStudents.RowHeadersWidth = 51;
+            dgvStudents.Size = new Size(600, 175);
+            dgvStudents.TabIndex = 13;
+            // 
+            // InsertRecord
+            // 
+            ClientSize = new Size(662, 563);
+            Controls.Add(lblTitle);
+            Controls.Add(lblRollNo);
+            Controls.Add(txtRollNo);
+            Controls.Add(lblName);
+            Controls.Add(txtName);
+            Controls.Add(lblClass);
+            Controls.Add(txtClass);
+            Controls.Add(lblMarks);
+            Controls.Add(txtMarks);
+            Controls.Add(btnInsert);
+            Controls.Add(btnClear);
+            Controls.Add(lblStatus);
+            Controls.Add(lblGridTitle);
+            Controls.Add(dgvStudents);
+            Font = new Font("Segoe UI", 9.5F);
+            Name = "InsertRecord";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Q5: Accept Details & Insert using ExecuteNonQuery()";
+            Load += InsertRecord_Load;
+            ((System.ComponentModel.ISupportInitialize)dgvStudents).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
         }
     }
 }

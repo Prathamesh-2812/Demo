@@ -2,7 +2,7 @@ using System.Data;
 using System;
 using System.Drawing;
 using System.Windows.Forms;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 
 namespace WinFormsApp1
 {
@@ -10,7 +10,8 @@ namespace WinFormsApp1
     {
         public TransactionCommitRollback()
         {
-            InitializeComponent();
+            InitializeComponent();
+
             LoadGrid();
         }
 
@@ -29,26 +30,24 @@ namespace WinFormsApp1
 
                 try
                 {
-                    int rollA = new Random().Next(500, 700);
-                    int rollB = rollA + 1;
-
-                    string sql1 = $"INSERT INTO Student (RollNo, Name, Class, Marks) VALUES ({rollA}, 'Tran User A', 'TYBCS', 80.0)";
+                    string sql1 = "INSERT INTO Student (Name, Class, Marks) VALUES ('Tran User A', 'TYBCS', 80.0)";
                     using (SqlCommand cmd1 = new SqlCommand(sql1, conn, tran))
                     {
                         cmd1.ExecuteNonQuery();
-                        txtLog.AppendText($"[Step 1] Inserted Student {rollA} (Tran User A)\r\n");
+                        txtLog.AppendText("[Step 1] Inserted 'Tran User A' (Auto-Increment RollNo)\r\n");
                     }
 
-                    string sql2 = $"INSERT INTO Student (RollNo, Name, Class, Marks) VALUES ({rollB}, 'Tran User B', 'TYBCS', 85.0)";
+                    string sql2 = "INSERT INTO Student (Name, Class, Marks) VALUES ('Tran User B', 'TYBCS', 85.0)";
                     using (SqlCommand cmd2 = new SqlCommand(sql2, conn, tran))
                     {
                         cmd2.ExecuteNonQuery();
-                        txtLog.AppendText($"[Step 2] Inserted Student {rollB} (Tran User B)\r\n");
+                        txtLog.AppendText("[Step 2] Inserted 'Tran User B' (Auto-Increment RollNo)\r\n");
                     }
 
                     tran.Commit();
                     txtLog.AppendText(">>> [SUCCESS] tran.Commit() executed! Both records permanently saved to database.\r\n");
                     MessageBox.Show("Transaction successfully committed!", "Commit Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    LoadGrid();
                 }
                 catch (Exception ex)
                 {
@@ -70,19 +69,17 @@ namespace WinFormsApp1
 
                 try
                 {
-                    int rollUnique = new Random().Next(800, 999);
-
                     // Step 1: Valid insert
-                    string sql1 = $"INSERT INTO Student (RollNo, Name, Class, Marks) VALUES ({rollUnique}, 'Valid Student', 'TYBCS', 75.0)";
+                    string sql1 = "INSERT INTO Student (Name, Class, Marks) VALUES ('Valid Student', 'TYBCS', 75.0)";
                     using (SqlCommand cmd1 = new SqlCommand(sql1, conn, tran))
                     {
                         cmd1.ExecuteNonQuery();
-                        txtLog.AppendText($"[Step 1] Inserted Student {rollUnique} successfully in memory.\r\n");
+                        txtLog.AppendText("[Step 1] Inserted 'Valid Student' successfully in transaction.\r\n");
                     }
 
-                    // Step 2: Intentional duplicate key insert (will fail because 101 already exists!)
-                    txtLog.AppendText("[Step 2] Attempting to insert duplicate Primary Key (RollNo 101)...\r\n");
-                    string sql2 = "INSERT INTO Student (RollNo, Name, Class, Marks) VALUES (101, 'Duplicate Person', 'TYBCS', 90.0)";
+                    // Step 2: Intentional NOT NULL constraint failure (Name cannot be NULL!)
+                    txtLog.AppendText("[Step 2] Attempting invalid insert (Name = NULL) to trigger Rollback...\r\n");
+                    string sql2 = "INSERT INTO Student (Name, Class, Marks) VALUES (NULL, 'TYBCS', 90.0)";
                     using (SqlCommand cmd2 = new SqlCommand(sql2, conn, tran))
                     {
                         cmd2.ExecuteNonQuery();

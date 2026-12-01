@@ -2,7 +2,7 @@ using System.Data;
 using System;
 using System.Drawing;
 using System.Windows.Forms;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 
 namespace WinFormsApp1
 {
@@ -10,7 +10,8 @@ namespace WinFormsApp1
     {
         public InsertStudent()
         {
-            InitializeComponent();
+            InitializeComponent();
+
             LoadGrid();
         }
 

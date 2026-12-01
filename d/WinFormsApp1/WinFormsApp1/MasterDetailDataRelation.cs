@@ -2,7 +2,7 @@ using System;
 using System.Data;
 using System.Drawing;
 using System.Windows.Forms;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 
 namespace WinFormsApp1
 {
@@ -44,8 +44,8 @@ namespace WinFormsApp1
                 // Create DataRelation between Department.DeptId and Student.DeptId
                 DataRelation relation = new DataRelation(
                     "Dept_Students",
-                    ds.Tables["Department"]!.Columns["DeptId"]!,
-                    ds.Tables["Student"]!.Columns["DeptId"]!
+                    ds.Tables["Department"].Columns["DeptId"],
+                    ds.Tables["Student"].Columns["DeptId"]
                 );
 
                 ds.Relations.Add(relation);

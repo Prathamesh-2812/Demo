@@ -2,7 +2,7 @@ using System;
 using System.Data;
 using System.Drawing;
 using System.Windows.Forms;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 
 namespace WinFormsApp1
 {
@@ -13,7 +13,8 @@ namespace WinFormsApp1
 
         public NavigateRecords()
         {
-            InitializeComponent();
+            InitializeComponent();
+
             btnLoad_Click(this, EventArgs.Empty);
         }
 
@@ -31,7 +32,8 @@ namespace WinFormsApp1
                 {
                     using (SqlDataAdapter adapter = new SqlDataAdapter(sql, conn))
                     {
-                        adapter.Fill(dtStudents);
+                        adapter.Fill(dtStudents);
+
                         dgvStudents.DataSource = dtStudents;
                     }
                 }
@@ -61,7 +63,8 @@ namespace WinFormsApp1
             txtRollNo.Text = row["RollNo"].ToString();
             txtName.Text = row["Name"].ToString();
             txtClass.Text = row["Class"].ToString();
-            txtMarks.Text = row["Marks"].ToString();
+            txtMarks.Text = row["Marks"].ToString();
+
             if (dgvStudents.Rows.Count > currentRow) { dgvStudents.ClearSelection(); dgvStudents.Rows[currentRow].Selected = true; }
 
             lblPosition.Text = $"Record: {currentRow + 1} of {dtStudents.Rows.Count}";

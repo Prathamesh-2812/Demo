@@ -28,14 +28,14 @@ namespace WinFormsApp1
         {
             this.components = new System.ComponentModel.Container();
 
-            this.Text = "Q18: Master-Detail Relationship using DataSet & DataRelation";
+            this.Text = "Master-Detail Relation";
             this.Size = new System.Drawing.Size(800, 540);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Font = new System.Drawing.Font("Segoe UI", 9.5F);
 
             // Title
             this.lblTitle = new System.Windows.Forms.Label();
-            this.lblTitle.Text = "Q18: Master-Detail Relationship (Department -> Students via DataRelation)";
+            this.lblTitle.Text = "Department & Students (DataRelation)";
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.DarkSlateBlue;
             this.lblTitle.Location = new System.Drawing.Point(20, 20);

@@ -22,14 +22,14 @@ namespace WinFormsApp1
         {
             this.components = new System.ComponentModel.Container();
 
-            this.Text = "Q20: Display Records in ListView Control using SqlDataReader";
+            this.Text = "Student ListView";
             this.Size = new System.Drawing.Size(750, 480);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Font = new System.Drawing.Font("Segoe UI", 9.5F);
 
             // Title
             this.lblTitle = new System.Windows.Forms.Label();
-            this.lblTitle.Text = "Q20: Populate ListView in Details View using SqlDataReader";
+            this.lblTitle.Text = "Student Details (ListView)";
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.DarkSlateBlue;
             this.lblTitle.Location = new System.Drawing.Point(20, 20);

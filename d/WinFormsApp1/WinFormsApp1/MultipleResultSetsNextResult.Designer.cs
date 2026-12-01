@@ -28,14 +28,14 @@ namespace WinFormsApp1
         {
             this.components = new System.ComponentModel.Container();
 
-            this.Text = "Q19: Multiple Result Sets using SqlDataReader.NextResult()";
+            this.Text = "Multiple Result Sets";
             this.Size = new System.Drawing.Size(750, 480);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Font = new System.Drawing.Font("Segoe UI", 9.5F);
 
             // Title
             this.lblTitle = new System.Windows.Forms.Label();
-            this.lblTitle.Text = "Q19: Read Multiple Result Sets in Single Command (reader.NextResult)";
+            this.lblTitle.Text = "Multiple Result Sets (NextResult)";
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.DarkSlateBlue;
             this.lblTitle.Location = new System.Drawing.Point(20, 20);

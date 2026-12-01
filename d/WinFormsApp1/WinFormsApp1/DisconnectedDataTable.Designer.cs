@@ -23,14 +23,14 @@ namespace WinFormsApp1
         {
             this.components = new System.ComponentModel.Container();
 
-            this.Text = "Q2: Disconnected Architecture using SqlDataAdapter & DataTable";
+            this.Text = "Student Grid (DataTable)";
             this.Size = new System.Drawing.Size(750, 480);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Font = new System.Drawing.Font("Segoe UI", 9.5F);
 
             // Title
             this.lblTitle = new System.Windows.Forms.Label();
-            this.lblTitle.Text = "Q2: Retrieve Records using SqlDataAdapter & DataTable (Disconnected)";
+            this.lblTitle.Text = "Student Records (DataTable)";
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.DarkSlateBlue;
             this.lblTitle.Location = new System.Drawing.Point(20, 20);

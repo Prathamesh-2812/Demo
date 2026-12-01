@@ -2,7 +2,7 @@ using System;
 using System.Data;
 using System.Drawing;
 using System.Windows.Forms;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 
 namespace WinFormsApp1
 {
@@ -10,7 +10,8 @@ namespace WinFormsApp1
     {
         public StoredProcedureInsert()
         {
-            InitializeComponent();
+            InitializeComponent();
+
             LoadGrid();
         }
 
@@ -19,19 +20,15 @@ namespace WinFormsApp1
 
         private void btnExecuteProc_Click(object sender, EventArgs e)
         {
-            if (!int.TryParse(txtRollNo.Text.Trim(), out int rollNo))
-            {
-                MessageBox.Show("Please enter valid Roll No.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
             if (string.IsNullOrWhiteSpace(txtName.Text) ||
                 string.IsNullOrWhiteSpace(txtClass.Text) ||
                 !double.TryParse(txtMarks.Text.Trim(), out double marks))
             {
-                MessageBox.Show("Please enter all student fields correctly.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please enter Name, Class and Marks correctly.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
+            bool hasCustomRoll = int.TryParse(txtRollNo.Text.Trim(), out int rollNo);
 
             try
             {
@@ -44,10 +41,10 @@ namespace WinFormsApp1
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
 
-                        cmd.Parameters.AddWithValue("@RollNo", rollNo);
                         cmd.Parameters.AddWithValue("@Name", txtName.Text.Trim());
                         cmd.Parameters.AddWithValue("@Class", txtClass.Text.Trim());
                         cmd.Parameters.AddWithValue("@Marks", marks);
+                        cmd.Parameters.AddWithValue("@RollNo", hasCustomRoll ? (object)rollNo : DBNull.Value);
                         cmd.Parameters.AddWithValue("@DeptId", 1);
 
                         int rows = cmd.ExecuteNonQuery();
@@ -55,13 +52,14 @@ namespace WinFormsApp1
                         if (rows > 0)
                         {
                             lblStatus.ForeColor = Color.DarkGreen;
-                            lblStatus.Text = $"✓ Stored procedure 'sp_InsertStudent' executed successfully! Record inserted.";
+                            lblStatus.Text = "✓ Stored procedure 'sp_InsertStudent' executed successfully! Record inserted.";
                             MessageBox.Show("Student Record Inserted via Stored Procedure!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                             txtRollNo.Clear();
                             txtName.Clear();
                             txtClass.Clear();
                             txtMarks.Clear();
+                            LoadGrid();
                         }
                     }
                 }

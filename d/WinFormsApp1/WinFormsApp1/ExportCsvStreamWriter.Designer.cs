@@ -23,14 +23,14 @@ namespace WinFormsApp1
         {
             this.components = new System.ComponentModel.Container();
 
-            this.Text = "Q21: Export DataGridView Data to CSV using StreamWriter";
+            this.Text = "Export to CSV";
             this.Size = new System.Drawing.Size(750, 480);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Font = new System.Drawing.Font("Segoe UI", 9.5F);
 
             // Title
             this.lblTitle = new System.Windows.Forms.Label();
-            this.lblTitle.Text = "Q21: Export DataGridView Data to Comma-Separated CSV (StreamWriter)";
+            this.lblTitle.Text = "Export Student Data to CSV";
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.DarkSlateBlue;
             this.lblTitle.Location = new System.Drawing.Point(20, 20);

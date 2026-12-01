@@ -33,14 +33,14 @@ namespace WinFormsApp1
         {
             this.components = new System.ComponentModel.Container();
 
-            this.Text = "Q14: Execute Stored Procedure with Input Parameters";
+            this.Text = "Insert (Stored Procedure)";
             this.Size = new System.Drawing.Size(680, 610);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Font = new System.Drawing.Font("Segoe UI", 9.5F);
 
             // Title
             this.lblTitle = new System.Windows.Forms.Label();
-            this.lblTitle.Text = "Q14: Insert Record via Stored Procedure (sp_InsertStudent)";
+            this.lblTitle.Text = "Insert Student (Stored Procedure)";
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.DarkSlateBlue;
             this.lblTitle.Location = new System.Drawing.Point(20, 25);

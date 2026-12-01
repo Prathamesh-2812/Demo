@@ -39,7 +39,7 @@ BEGIN
         Name NVARCHAR(50) NOT NULL,
         Class NVARCHAR(50) NOT NULL,
         Marks FLOAT NOT NULL,
-        DeptId INT DEFAULT 1 FOREIGN KEY REFERENCES Department(DeptId)
+        DeptId INT DEFAULT 1
     );
 
     -- Insert Initial Seed Records using IDENTITY_INSERT
@@ -118,6 +118,64 @@ BEGIN
 END
 GO
 PRINT 'Stored procedure sp_GetStudentCountByClass created.';
+GO
+
+-- 6. Employee Table (For Employee Management)
+IF NOT EXISTS (SELECT * FROM sysobjects WHERE name = 'Employee' AND xtype = 'U')
+BEGIN
+    CREATE TABLE Employee (
+        EmpId INT IDENTITY(1,1) PRIMARY KEY,
+        EmpName NVARCHAR(100) NOT NULL,
+        Address NVARCHAR(200) NOT NULL,
+        DOB DATE NOT NULL,
+        Gender NVARCHAR(20) NOT NULL,
+        DeptId INT DEFAULT 1
+    );
+
+    INSERT INTO Employee (EmpName, Address, DOB, Gender, DeptId) VALUES
+    ('Sagar Patil', 'Pune', '1998-05-14', 'Male', 1),
+    ('Snehal Joshi', 'Mumbai', '1999-08-22', 'Female', 2),
+    ('Rohan Kulkarni', 'Nashik', '1997-11-10', 'Male', 3);
+
+    PRINT 'Employee table created with sample records.';
+END
+GO
+
+-- 7. Category & Product Tables (For Product Management)
+IF NOT EXISTS (SELECT * FROM sysobjects WHERE name = 'Category' AND xtype = 'U')
+BEGIN
+    CREATE TABLE Category (
+        CategoryId INT PRIMARY KEY,
+        CategoryName NVARCHAR(50) NOT NULL
+    );
+
+    INSERT INTO Category (CategoryId, CategoryName) VALUES
+    (1, 'Electronics'),
+    (2, 'Stationery'),
+    (3, 'Accessories');
+
+    PRINT 'Category table created with sample records.';
+END
+GO
+
+IF NOT EXISTS (SELECT * FROM sysobjects WHERE name = 'Product' AND xtype = 'U')
+BEGIN
+    CREATE TABLE Product (
+        ProductId INT IDENTITY(1,1) PRIMARY KEY,
+        ProductName NVARCHAR(100) NOT NULL,
+        CategoryId INT DEFAULT 1,
+        Price DECIMAL(10,2) NOT NULL,
+        StockQty INT NOT NULL
+    );
+
+    INSERT INTO Product (ProductName, CategoryId, Price, StockQty) VALUES
+    ('Wireless Mouse', 1, 550.00, 40),
+    ('USB Keyboard', 1, 850.00, 25),
+    ('A4 Notebook', 2, 60.00, 120),
+    ('Laptop Bag', 3, 1200.00, 15);
+
+    PRINT 'Product table created with sample records.';
+END
 GO
 
 PRINT '============================================================================';

@@ -2,15 +2,15 @@ using System;
 using System.Data;
 using System.Drawing;
 using System.Windows.Forms;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 
 namespace WinFormsApp1
 {
     public partial class SqlCommandBuilderDemo : Form
     {
-        private SqlConnection? connection;
-        private SqlDataAdapter? adapter;
-        private SqlCommandBuilder? commandBuilder;
+        private SqlConnection connection;
+        private SqlDataAdapter adapter;
+        private SqlCommandBuilder commandBuilder;
         private DataTable dataTable = new DataTable();
 
         public SqlCommandBuilderDemo()

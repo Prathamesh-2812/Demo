@@ -1,3 +1,6 @@
+using System;
+using System.Windows.Forms;
+
 namespace WinFormsApp1
 {
     internal static class Program
@@ -8,8 +11,10 @@ namespace WinFormsApp1
         [STAThread]
         static void Main()
         {
-            ApplicationConfiguration.Initialize();
-            DbConfig.CheckAndInitDb();
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+            // Automatically finds .\SQLEXPRESS (or any active SQL instance on another PC)
+            DbConfig.ResolveActiveServer();
 
             // Default: Launches the Master Dashboard with all 21 questions
             Application.Run(new InsertStudent());
@@ -45,6 +50,10 @@ namespace WinFormsApp1
             // Application.Run(new MultipleResultSetsNextResult());
             // Application.Run(new ListViewSqlDataReader());
             // Application.Run(new ExportCsvStreamWriter());
+
+            // --- Set 5: Management Applications ---
+            // Application.Run(new EmployeeManagement());
+            // Application.Run(new ProductManagement());
         }
     }
 }

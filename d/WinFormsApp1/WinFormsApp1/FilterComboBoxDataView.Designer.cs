@@ -24,14 +24,14 @@ namespace WinFormsApp1
         {
             this.components = new System.ComponentModel.Container();
 
-            this.Text = "Q12: Filter DataGridView using ComboBox & DataView";
+            this.Text = "Filter Students";
             this.Size = new System.Drawing.Size(750, 480);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Font = new System.Drawing.Font("Segoe UI", 9.5F);
 
             // Title
             this.lblTitle = new System.Windows.Forms.Label();
-            this.lblTitle.Text = "Q12: Populate ComboBox with Classes & Filter DataGridView (DataView.RowFilter)";
+            this.lblTitle.Text = "Filter Students by Class";
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.DarkSlateBlue;
             this.lblTitle.Location = new System.Drawing.Point(20, 20);

@@ -1,6 +1,6 @@
 using System;
 using System.Data;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 
 namespace WinFormsApp1
 {
@@ -10,12 +10,45 @@ namespace WinFormsApp1
 
         public static readonly string[] CommonServerInstances = new string[]
         {
-            ".",
             @".\SQLEXPRESS",
+            ".",
             @"localhost\SQLEXPRESS",
             "localhost",
             @"(localdb)\MSSQLLocalDB"
         };
+
+        /// <summary>
+        /// Checks .\SQLEXPRESS first, and if not available on another PC,
+        /// automatically switches to whichever SQL Server instance has StudentDB.
+        /// Does NOT create any database or tables automatically.
+        /// </summary>
+        public static void ResolveActiveServer()
+        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(ConnectionString + "Connection Timeout=2;"))
+                {
+                    conn.Open();
+                    return;
+                }
+            }
+            catch { }
+
+            foreach (string server in CommonServerInstances)
+            {
+                string testConn = $"Data Source={server};Initial Catalog=StudentDB;Integrated Security=True;TrustServerCertificate=True;Connection Timeout=2;";
+                try
+                {
+                    using (SqlConnection conn = new SqlConnection(testConn))
+                    {
+                        conn.Open();
+                        ConnectionString = $"Data Source={server};Initial Catalog=StudentDB;Integrated Security=True;TrustServerCertificate=True;";
+                        return;
+                    }
+                }
+                catch { }
+            }
+        }
 
         public static bool AutoDetectServer(out string detectedServer, out string message)
         {

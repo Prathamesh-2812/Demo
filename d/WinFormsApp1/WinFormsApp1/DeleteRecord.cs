@@ -2,7 +2,7 @@ using System.Data;
 using System;
 using System.Drawing;
 using System.Windows.Forms;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 
 namespace WinFormsApp1
 {
@@ -10,7 +10,8 @@ namespace WinFormsApp1
     {
         public DeleteRecord()
         {
-            InitializeComponent();
+            InitializeComponent();
+
             LoadGrid();
         }
 
@@ -47,7 +48,8 @@ namespace WinFormsApp1
                             lblStatus.ForeColor = Color.DarkGreen;
                             lblStatus.Text = $"✓ Record for Roll No {rollNo} successfully deleted!";
                             MessageBox.Show("Student Record Deleted Successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            txtRollNo.Clear();
+                            txtRollNo.Clear();
+
                             LoadGrid();
                         }
                         else

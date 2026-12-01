@@ -1,3 +1,6 @@
+using System.Drawing;
+using System.Windows.Forms;
+
 namespace WinFormsApp1
 {
     partial class InsertRecord
@@ -57,7 +60,7 @@ namespace WinFormsApp1
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(590, 25);
             lblTitle.TabIndex = 0;
-            lblTitle.Text = "Q5: Connect & Insert Student Record (ExecuteNonQuery)";
+            lblTitle.Text = "Insert Student Record";
             // 
             // lblRollNo
             // 
@@ -193,7 +196,7 @@ namespace WinFormsApp1
             Font = new Font("Segoe UI", 9.5F);
             Name = "InsertRecord";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Q5: Accept Details & Insert using ExecuteNonQuery()";
+            Text = "Insert Record";
             Load += InsertRecord_Load;
             ((System.ComponentModel.ISupportInitialize)dgvStudents).EndInit();
             ResumeLayout(false);

@@ -309,3 +309,66 @@ db.students_auth.find({ id: 101 })
 # 7. Document मोजण्यासाठी:
 db.students_auth.countDocuments()
 ```
+
+## 🆕 Additional Exam Practice Questions (Q6 – Q8)
+
+### 🔹 Question 6 – Doctor Registration and Login System (`doctor.js`)
+* **Database:** `hospitalDB` | **Collection:** `doctors_auth`
+* **POST `/api/register` Body:**
+```json
+{
+  "name": "Doctor User",
+  "email": "doctor.kadam@hospital.com",
+  "password": "Password#123"
+}
+```
+* **POST `/api/login` Body:**
+```json
+{
+  "email": "doctor.kadam@hospital.com",
+  "password": "Password#123"
+}
+```
+* **Expected Status:** `201 Created` (Register), `200 OK` (Login), `401 Unauthorized` (Wrong Password), `400 Bad Request` (Duplicate Email).
+
+---
+### 🔹 Question 7 – Librarian Registration and Login System (`librarian.js`)
+* **Database:** `libraryDB` | **Collection:** `librarians_auth`
+* **POST `/api/register` Body:**
+```json
+{
+  "name": "Librarian User",
+  "email": "librarian.patil@library.edu",
+  "password": "Password#123"
+}
+```
+* **POST `/api/login` Body:**
+```json
+{
+  "email": "librarian.patil@library.edu",
+  "password": "Password#123"
+}
+```
+* **Expected Status:** `201 Created` (Register), `200 OK` (Login), `401 Unauthorized` (Wrong Password), `400 Bad Request` (Duplicate Email).
+
+---
+### 🔹 Question 8 – Vendor Registration and Login System (`vendor.js`)
+* **Database:** `shopDB` | **Collection:** `vendors_auth`
+* **POST `/api/register` Body:**
+```json
+{
+  "name": "Vendor User",
+  "email": "vendor.shinde@shop.com",
+  "password": "Password#123"
+}
+```
+* **POST `/api/login` Body:**
+```json
+{
+  "email": "vendor.shinde@shop.com",
+  "password": "Password#123"
+}
+```
+* **Expected Status:** `201 Created` (Register), `200 OK` (Login), `401 Unauthorized` (Wrong Password), `400 Bad Request` (Duplicate Email).
+
+---

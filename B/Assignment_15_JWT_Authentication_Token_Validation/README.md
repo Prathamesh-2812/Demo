@@ -378,3 +378,66 @@ db.student_jwt.find({ id: 101 })
 # 7. Document मोजण्यासाठी:
 db.student_jwt.countDocuments()
 ```
+
+## 🆕 Additional Exam Practice Questions (Q6 – Q8)
+
+### 🔹 Question 6 – Doctor JWT Authentication System (`doctor.js`)
+* **Collection:** `doctor_jwt` | **Protected Route:** `GET /api/doctors/profile`
+* **Register (`POST /api/register`):**
+```json
+{
+  "name": "Doctor Profile User",
+  "email": "doctor.jwt@hospital.com",
+  "password": "SecretPass#123"
+}
+```
+* **Login (`POST /api/login`):**
+```json
+{
+  "email": "doctor.jwt@hospital.com",
+  "password": "SecretPass#123"
+}
+```
+* **Protected Access:** `GET http://localhost:3000/api/doctors/profile` with Authorization -> Bearer Token.
+
+---
+### 🔹 Question 7 – Librarian JWT Authentication System (`librarian.js`)
+* **Collection:** `librarian_jwt` | **Protected Route:** `GET /api/librarians/profile`
+* **Register (`POST /api/register`):**
+```json
+{
+  "name": "Librarian Profile User",
+  "email": "librarian.jwt@library.edu",
+  "password": "SecretPass#123"
+}
+```
+* **Login (`POST /api/login`):**
+```json
+{
+  "email": "librarian.jwt@library.edu",
+  "password": "SecretPass#123"
+}
+```
+* **Protected Access:** `GET http://localhost:3000/api/librarians/profile` with Authorization -> Bearer Token.
+
+---
+### 🔹 Question 8 – Vendor JWT Authentication System (`vendor.js`)
+* **Collection:** `vendor_jwt` | **Protected Route:** `GET /api/vendors/profile`
+* **Register (`POST /api/register`):**
+```json
+{
+  "name": "Vendor Profile User",
+  "email": "vendor.jwt@shop.com",
+  "password": "SecretPass#123"
+}
+```
+* **Login (`POST /api/login`):**
+```json
+{
+  "email": "vendor.jwt@shop.com",
+  "password": "SecretPass#123"
+}
+```
+* **Protected Access:** `GET http://localhost:3000/api/vendors/profile` with Authorization -> Bearer Token.
+
+---

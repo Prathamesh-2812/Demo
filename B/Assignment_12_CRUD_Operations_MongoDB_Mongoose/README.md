@@ -22,7 +22,10 @@ Assignment_12_CRUD_Operations_MongoDB_Mongoose/
 ├── books.js      # Question 2: Book Management REST API (libraryDB -> books)
 ├── student.js    # Question 3: Student Management REST API (collegeDB -> students)
 ├── courses.js    # Question 4: Course Management REST API (collegeDB -> courses)
-└── inventory.js  # Question 5: Product Inventory REST API (collegeDB -> inventory)
+├── inventory.js  # Question 5: Product Inventory REST API (collegeDB -> inventory)
+├── faculty.js    # Question 6: Faculty Management REST API (collegeDB -> faculties)
+├── exams.js      # Question 7: Exam Schedule Management REST API (collegeDB -> exams)
+└── attendance.js # Question 8: Student Attendance Management REST API (collegeDB -> attendance)
 ```
 
 ---
@@ -39,6 +42,9 @@ node books.js      # For Q2
 node student.js    # For Q3
 node courses.js    # For Q4
 node inventory.js  # For Q5
+node faculty.js    # For Q6
+node exams.js      # For Q7
+node attendance.js # For Q8
 ```
 
 ---
@@ -332,6 +338,182 @@ node inventory.js  # For Q5
    - Click **Send** $\rightarrow$ Status `200 OK`.
 
 ---
+### 🔹 Question: Faculty Management REST API (`faculty.js`)
+* **Database:** `collegeDB`
+* **Collection:** `faculties`
+* **Base Endpoint:** `http://localhost:3000/api/faculties`
+
+| Method | Endpoint | Description | Postman Body | Expected Status |
+|---|---|---|---|---|
+| `POST` | `/api/faculties` | Add new record | `raw JSON` | `201 Created` |
+| `GET` | `/api/faculties` | Get all records | None | `200 OK` |
+| `GET` | `/api/faculties/:id` | Get record by ID | None | `200 OK` / `404` |
+| `PUT` | `/api/faculties/:id` | Update record | `raw JSON` | `200 OK` / `404` |
+| `DELETE` | `/api/faculties/:id` | Delete record | None | `200 OK` / `404` |
+
+#### Postman Request Steps:
+1. **POST (Add Record):**
+   - Method: `POST`
+   - URL: `http://localhost:3000/api/faculties`
+   - Headers: `Content-Type: application/json`
+   - Body -> raw -> JSON:
+```json
+{
+  "id": 601,
+  "name": "Dr. Amit Kulkarni",
+  "department": "Computer Science",
+  "designation": "Associate Professor",
+  "email": "amit.kulkarni@college.edu",
+  "experience": 10
+}
+```
+   - Click **Send** $\rightarrow$ Check Status: `201 Created`.
+
+2. **GET All:**
+   - Method: `GET`
+   - URL: `http://localhost:3000/api/faculties`
+   - Click **Send** $\rightarrow$ Status `200 OK` with JSON array.
+
+3. **GET by ID:**
+   - Method: `GET`
+   - URL: `http://localhost:3000/api/faculties/601`
+   - Click **Send** $\rightarrow$ Status `200 OK`.
+
+4. **PUT (Update):**
+   - Method: `PUT`
+   - URL: `http://localhost:3000/api/faculties/601`
+   - Body -> raw -> JSON:
+```json
+{
+  "designation": "Professor",
+  "experience": 11
+}
+```
+   - Click **Send** $\rightarrow$ Status `200 OK`.
+
+5. **DELETE:**
+   - Method: `DELETE`
+   - URL: `http://localhost:3000/api/faculties/601`
+   - Click **Send** $\rightarrow$ Status `200 OK`.
+
+---
+### 🔹 Question: Exam Schedule Management REST API (`exams.js`)
+* **Database:** `collegeDB`
+* **Collection:** `exams`
+* **Base Endpoint:** `http://localhost:3000/api/exams`
+
+| Method | Endpoint | Description | Postman Body | Expected Status |
+|---|---|---|---|---|
+| `POST` | `/api/exams` | Add new record | `raw JSON` | `201 Created` |
+| `GET` | `/api/exams` | Get all records | None | `200 OK` |
+| `GET` | `/api/exams/:id` | Get record by ID | None | `200 OK` / `404` |
+| `PUT` | `/api/exams/:id` | Update record | `raw JSON` | `200 OK` / `404` |
+| `DELETE` | `/api/exams/:id` | Delete record | None | `200 OK` / `404` |
+
+#### Postman Request Steps:
+1. **POST (Add Record):**
+   - Method: `POST`
+   - URL: `http://localhost:3000/api/exams`
+   - Headers: `Content-Type: application/json`
+   - Body -> raw -> JSON:
+```json
+{
+  "id": 701,
+  "subject": "Database Management Systems",
+  "course": "MCA",
+  "date": "2026-12-15",
+  "maxMarks": 100,
+  "room": "Lab-204"
+}
+```
+   - Click **Send** $\rightarrow$ Check Status: `201 Created`.
+
+2. **GET All:**
+   - Method: `GET`
+   - URL: `http://localhost:3000/api/exams`
+   - Click **Send** $\rightarrow$ Status `200 OK` with JSON array.
+
+3. **GET by ID:**
+   - Method: `GET`
+   - URL: `http://localhost:3000/api/exams/701`
+   - Click **Send** $\rightarrow$ Status `200 OK`.
+
+4. **PUT (Update):**
+   - Method: `PUT`
+   - URL: `http://localhost:3000/api/exams/701`
+   - Body -> raw -> JSON:
+```json
+{
+  "room": "Hall-101",
+  "date": "2026-12-16"
+}
+```
+   - Click **Send** $\rightarrow$ Status `200 OK`.
+
+5. **DELETE:**
+   - Method: `DELETE`
+   - URL: `http://localhost:3000/api/exams/701`
+   - Click **Send** $\rightarrow$ Status `200 OK`.
+
+---
+### 🔹 Question: Student Attendance Management REST API (`attendance.js`)
+* **Database:** `collegeDB`
+* **Collection:** `attendance`
+* **Base Endpoint:** `http://localhost:3000/api/attendance`
+
+| Method | Endpoint | Description | Postman Body | Expected Status |
+|---|---|---|---|---|
+| `POST` | `/api/attendance` | Add new record | `raw JSON` | `201 Created` |
+| `GET` | `/api/attendance` | Get all records | None | `200 OK` |
+| `GET` | `/api/attendance/:id` | Get record by ID | None | `200 OK` / `404` |
+| `PUT` | `/api/attendance/:id` | Update record | `raw JSON` | `200 OK` / `404` |
+| `DELETE` | `/api/attendance/:id` | Delete record | None | `200 OK` / `404` |
+
+#### Postman Request Steps:
+1. **POST (Add Record):**
+   - Method: `POST`
+   - URL: `http://localhost:3000/api/attendance`
+   - Headers: `Content-Type: application/json`
+   - Body -> raw -> JSON:
+```json
+{
+  "id": 801,
+  "studentId": 301,
+  "studentName": "Priya Deshmukh",
+  "course": "MCA",
+  "date": "2026-12-02",
+  "status": "Present"
+}
+```
+   - Click **Send** $\rightarrow$ Check Status: `201 Created`.
+
+2. **GET All:**
+   - Method: `GET`
+   - URL: `http://localhost:3000/api/attendance`
+   - Click **Send** $\rightarrow$ Status `200 OK` with JSON array.
+
+3. **GET by ID:**
+   - Method: `GET`
+   - URL: `http://localhost:3000/api/attendance/801`
+   - Click **Send** $\rightarrow$ Status `200 OK`.
+
+4. **PUT (Update):**
+   - Method: `PUT`
+   - URL: `http://localhost:3000/api/attendance/801`
+   - Body -> raw -> JSON:
+```json
+{
+  "status": "Absent"
+}
+```
+   - Click **Send** $\rightarrow$ Status `200 OK`.
+
+5. **DELETE:**
+   - Method: `DELETE`
+   - URL: `http://localhost:3000/api/attendance/801`
+   - Click **Send** $\rightarrow$ Status `200 OK`.
+
+---
 
 
 ---
@@ -416,6 +598,57 @@ node inventory.js  # For Q5
   "category": "Electronics",
   "price": 32000,
   "quantity": 12,
+  "__v": 0
+}
+```
+
+### 6. Faculty Management (`faculty.js`):
+* **Database:** `collegeDB`
+* **Collection:** `faculties`
+* **MongoDB Document Structure:**
+```json
+{
+  "_id": ObjectId("6740a1b2c3d4e5f6a7b8c9d5"),
+  "id": 601,
+  "name": "Dr. Amit Kulkarni",
+  "department": "Computer Science",
+  "designation": "Associate Professor",
+  "email": "amit.kulkarni@college.edu",
+  "experience": 10,
+  "__v": 0
+}
+```
+
+### 7. Exam Schedule Management (`exams.js`):
+* **Database:** `collegeDB`
+* **Collection:** `exams`
+* **MongoDB Document Structure:**
+```json
+{
+  "_id": ObjectId("6740a1b2c3d4e5f6a7b8c9d6"),
+  "id": 701,
+  "subject": "Database Management Systems",
+  "course": "MCA",
+  "date": "2026-12-15",
+  "maxMarks": 100,
+  "room": "Lab-204",
+  "__v": 0
+}
+```
+
+### 8. Student Attendance Management (`attendance.js`):
+* **Database:** `collegeDB`
+* **Collection:** `attendance`
+* **MongoDB Document Structure:**
+```json
+{
+  "_id": ObjectId("6740a1b2c3d4e5f6a7b8c9d7"),
+  "id": 801,
+  "studentId": 301,
+  "studentName": "Priya Deshmukh",
+  "course": "MCA",
+  "date": "2026-12-02",
+  "status": "Present",
   "__v": 0
 }
 ```

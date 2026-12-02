@@ -351,3 +351,63 @@ db.student_bcrypt.find({ id: 101 })
 # 7. Document मोजण्यासाठी:
 db.student_bcrypt.countDocuments()
 ```
+
+## 🆕 Additional Exam Practice Questions (Q6 – Q8)
+
+### 🔹 Question 6 – Doctor Password Encryption System (`doctor.js`)
+* **Collection:** `doctor_bcrypt`
+* **Register (`POST /api/register`):**
+```json
+{
+  "name": "Doctor Secure User",
+  "email": "doctor.enc@hospital.com",
+  "password": "MySuperSecretPassword@2026"
+}
+```
+* **Login (`POST /api/login`):**
+```json
+{
+  "email": "doctor.enc@hospital.com",
+  "password": "MySuperSecretPassword@2026"
+}
+```
+
+---
+### 🔹 Question 7 – Librarian Password Encryption System (`librarian.js`)
+* **Collection:** `librarian_bcrypt`
+* **Register (`POST /api/register`):**
+```json
+{
+  "name": "Librarian Secure User",
+  "email": "librarian.enc@library.edu",
+  "password": "MySuperSecretPassword@2026"
+}
+```
+* **Login (`POST /api/login`):**
+```json
+{
+  "email": "librarian.enc@library.edu",
+  "password": "MySuperSecretPassword@2026"
+}
+```
+
+---
+### 🔹 Question 8 – Vendor Password Encryption System (`vendor.js`)
+* **Collection:** `vendor_bcrypt`
+* **Register (`POST /api/register`):**
+```json
+{
+  "name": "Vendor Secure User",
+  "email": "vendor.enc@shop.com",
+  "password": "MySuperSecretPassword@2026"
+}
+```
+* **Login (`POST /api/login`):**
+```json
+{
+  "email": "vendor.enc@shop.com",
+  "password": "MySuperSecretPassword@2026"
+}
+```
+
+---

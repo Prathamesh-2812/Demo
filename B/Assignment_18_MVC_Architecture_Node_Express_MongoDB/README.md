@@ -329,3 +329,67 @@ db.students.find({ id: 101 })
 # 7. Document मोजण्यासाठी:
 db.students.countDocuments()
 ```
+
+## 🆕 Additional Exam Practice Questions (Q6 – Q8)
+
+### 🔹 Question 6 – Employee Management System Using MVC (`employee.js`)
+* **Files:** `models/Employee.js`, `controllers/employeeController.js`, `routes/employeeRoutes.js`
+* **Endpoint:** `http://localhost:3000/api/employees`
+* **POST Body:**
+```json
+{
+  "name": "Rohan Deshmukh",
+  "empId": 201,
+  "department": "Engineering",
+  "salary": 78000
+}
+```
+* **PUT Body:**
+```json
+{
+  "salary": 85000,
+  "department": "Cloud"
+}
+```
+
+---
+### 🔹 Question 7 – Customer Management System Using MVC (`customer.js`)
+* **Files:** `models/Customer.js`, `controllers/customerController.js`, `routes/customerRoutes.js`
+* **Endpoint:** `http://localhost:3000/api/customers`
+* **POST Body:**
+```json
+{
+  "name": "Priya Nair",
+  "email": "priya@example.com",
+  "mobile": "9820112233",
+  "city": "Pune"
+}
+```
+* **PUT Body:**
+```json
+{
+  "city": "Mumbai"
+}
+```
+
+---
+### 🔹 Question 8 – Doctor Management System Using MVC (`doctor.js`)
+* **Files:** `models/Doctor.js`, `controllers/doctorController.js`, `routes/doctorRoutes.js`
+* **Endpoint:** `http://localhost:3000/api/doctors`
+* **POST Body:**
+```json
+{
+  "name": "Dr. Rajesh Kadam",
+  "specialization": "Cardiology",
+  "experience": "14 Years",
+  "fees": 1000
+}
+```
+* **PUT Body:**
+```json
+{
+  "fees": 1200
+}
+```
+
+---

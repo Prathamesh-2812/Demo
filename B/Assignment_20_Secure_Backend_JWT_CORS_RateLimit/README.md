@@ -309,3 +309,42 @@ Assignment_20_Secure_Backend_JWT_CORS_RateLimit/
 ```
 
 ---
+
+## 🆕 Additional Exam Practice Questions (Q6 – Q8)
+
+### 🔹 Question 6 – Doctor Secure Backend API (`doctor.js`)
+* **Login (`POST http://localhost:3000/api/login`):**
+```json
+{
+  "username": "doctor_user",
+  "password": "SecurePassword#2026"
+}
+```
+* **Protected Endpoint:** `GET http://localhost:3000/api/doctors/profile` (with Bearer Token).
+* **Rate Limit Test:** Send >15 requests in 1 min $\rightarrow$ `429 Too Many Requests`.
+
+---
+### 🔹 Question 7 – Vendor Secure Backend API (`vendor.js`)
+* **Login (`POST http://localhost:3000/api/login`):**
+```json
+{
+  "username": "vendor_user",
+  "password": "SecurePassword#2026"
+}
+```
+* **Protected Endpoint:** `GET http://localhost:3000/api/vendors/profile` (with Bearer Token).
+* **Rate Limit Test:** Send >15 requests in 1 min $\rightarrow$ `429 Too Many Requests`.
+
+---
+### 🔹 Question 8 – Banking Secure Backend API (`banking.js`)
+* **Login (`POST http://localhost:3000/api/login`):**
+```json
+{
+  "username": "banking_user",
+  "password": "SecurePassword#2026"
+}
+```
+* **Protected Endpoint:** `GET http://localhost:3000/api/banking/profile` (with Bearer Token).
+* **Rate Limit Test:** Send >15 requests in 1 min $\rightarrow$ `429 Too Many Requests`.
+
+---

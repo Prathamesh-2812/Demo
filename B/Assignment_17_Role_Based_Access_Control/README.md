@@ -404,3 +404,51 @@ db.collegemanagementusers.find({ id: 101 })
 # 7. Document मोजण्यासाठी:
 db.collegemanagementusers.countDocuments()
 ```
+
+## 🆕 Additional Exam Practice Questions (Q6 – Q8)
+
+### 🔹 Question 6 – Ecommerce Management Role-Based Access Control (`ecommerce.js`)
+* **Roles:** `Admin` (CRUD) | `Seller` (Add, View, Update) | `Customer` (View only)
+* **Endpoint:** `http://localhost:3000/api/ecommerce/records`
+* **Register Customer (`POST /api/register`):**
+```json
+{
+  "name": "Customer User",
+  "email": "customer_ecommerce@test.com",
+  "password": "Password123",
+  "role": "Customer"
+}
+```
+* **Test 403 Forbidden:** `DELETE http://localhost:3000/api/ecommerce/records/1` using `Customer` Bearer Token $\rightarrow$ `403 Forbidden`.
+
+---
+### 🔹 Question 7 – Banking Management Role-Based Access Control (`banking.js`)
+* **Roles:** `Admin` (CRUD) | `Manager` (Add, View, Update) | `Clerk` (View only)
+* **Endpoint:** `http://localhost:3000/api/banking/records`
+* **Register Clerk (`POST /api/register`):**
+```json
+{
+  "name": "Clerk User",
+  "email": "clerk_banking@test.com",
+  "password": "Password123",
+  "role": "Clerk"
+}
+```
+* **Test 403 Forbidden:** `DELETE http://localhost:3000/api/banking/records/1` using `Clerk` Bearer Token $\rightarrow$ `403 Forbidden`.
+
+---
+### 🔹 Question 8 – Hotel Management Role-Based Access Control (`hotel.js`)
+* **Roles:** `Admin` (CRUD) | `Receptionist` (Add, View, Update) | `Guest` (View only)
+* **Endpoint:** `http://localhost:3000/api/hotel/records`
+* **Register Guest (`POST /api/register`):**
+```json
+{
+  "name": "Guest User",
+  "email": "guest_hotel@test.com",
+  "password": "Password123",
+  "role": "Guest"
+}
+```
+* **Test 403 Forbidden:** `DELETE http://localhost:3000/api/hotel/records/1` using `Guest` Bearer Token $\rightarrow$ `403 Forbidden`.
+
+---

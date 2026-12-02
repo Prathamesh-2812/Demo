@@ -64,3 +64,24 @@ Assignment_19_File_Upload_Multer/
    - Key: `images` (Set type to **File**)
    - Select multiple images.
    - Status: `200 OK`
+
+## 🆕 Additional Exam Practice Questions (Q6 – Q8)
+
+### 🔹 Question 6 – Student/Employee ID Card Upload API (`idCardUpload.js`)
+* **Method:** `POST` | **URL:** `http://localhost:3000/api/upload/id-card`
+* **Upload Folder:** `idCardUploads/` | **Allowed:** `pdf, jpg, jpeg, png`
+* **Postman:** Body $\rightarrow$ `form-data` $\rightarrow$ Key: `file` (Type: **File**) $\rightarrow$ Send $\rightarrow$ `200 OK`.
+
+---
+### 🔹 Question 7 – Marksheet / Certificate Upload API (`certificateUpload.js`)
+* **Method:** `POST` | **URL:** `http://localhost:3000/api/upload/certificate`
+* **Upload Folder:** `certificateUploads/` | **Allowed:** `pdf, jpg, jpeg, png`
+* **Postman:** Body $\rightarrow$ `form-data` $\rightarrow$ Key: `file` (Type: **File**) $\rightarrow$ Send $\rightarrow$ `200 OK`.
+
+---
+### 🔹 Question 8 – Product Gallery Multiple Image Upload API (`productImageUpload.js`)
+* **Method:** `POST` | **URL:** `http://localhost:3000/api/upload/product-images`
+* **Upload Folder:** `productImages/` | **Allowed:** `jpg, jpeg, png`
+* **Postman:** Body $\rightarrow$ `form-data` $\rightarrow$ Key: `images` (Type: **File**) $\rightarrow$ Send $\rightarrow$ `200 OK`.
+
+---

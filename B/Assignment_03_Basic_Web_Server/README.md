@@ -50,7 +50,6 @@ node college.js
 **Terminal Message:** `Server running on port 3000`
 
 ---
-
 ### 🔹 Question 2 – Student Information Web Server (`student.js`)
 | Method | Endpoint | Expected Response | Browser URL |
 |---|---|---|---|
